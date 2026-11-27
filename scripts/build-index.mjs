@@ -58,4 +58,5 @@ const entries = await Promise.all((await collect(documents)).sort().map(readEntr
 entries.sort((left, right) => collator.compare(left.title, right.title) || collator.compare(left.path, right.path));
 const data = JSON.stringify(entries, null, 2);
 await writeFile(join(root, 'index-data.js'), 'window.knowledgeIndex = ' + data + ';\n');
+await writeFile(join(root, 'index.json'), JSON.stringify({ documents: entries }, null, 2) + '\n');
 console.log('Indexed ' + entries.length + ' guides.');

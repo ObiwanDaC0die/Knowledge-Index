@@ -1,6 +1,6 @@
 # Knowledge Index
 
-Browse standalone learning guides by title, topic, theorist, and related concept. Favorites are saved in your browser.
+Browse compact A–Z groups, search titles and metadata, and save favorites in your browser. Open Tags to filter by any or all selected tags, or by topic, theorist, and related concept. Refresh Library reloads the published catalog.
 
 ## Open locally
 
