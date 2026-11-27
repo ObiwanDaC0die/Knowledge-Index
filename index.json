@@ -1,6 +1,28 @@
 {
   "documents": [
     {
+      "title": "Activity-dependent plasticity",
+      "description": "Patterns of repeated activity can alter synaptic influence. Different forms of plasticity operate over different time scales and conditions.",
+      "primary_topic": "Neuroscience",
+      "theorists": [],
+      "related_concepts": [
+        "Neuroscience",
+        "Reflex arc",
+        "Ionic model of excitability",
+        "Distributed processing"
+      ],
+      "tags": [
+        "action potentials",
+        "synapses",
+        "neural circuits",
+        "cognition",
+        "theories"
+      ],
+      "path": "documents/neuroscience/theories/activity_dependent_plasticity.html",
+      "parent": "documents/neuroscience.html",
+      "order": 5
+    },
+    {
       "title": "Addiction",
       "description": "Understand how substance use can become persistent despite harm and how recovery support addresses multiple influences.",
       "primary_topic": "Addiction",
@@ -81,6 +103,94 @@
       "order": 12
     },
     {
+      "title": "Addiction cycle models",
+      "description": "Changes in reward, stress, and anticipatory processes can influence use over time. Social setting and treatment access also shape trajectories.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction",
+        "Associative learning",
+        "Reinforcement and cue learning",
+        "Incentive sensitization"
+      ],
+      "tags": [
+        "substance use disorder",
+        "reinforcement",
+        "craving",
+        "recovery",
+        "theories"
+      ],
+      "path": "documents/addiction/theories/addiction_cycle_models.html",
+      "parent": "documents/addiction.html",
+      "order": 15
+    },
+    {
+      "title": "Associative learning",
+      "description": "Classical conditioning links stimuli, while operant learning concerns how consequences change the future likelihood of behavior.",
+      "primary_topic": "Psychology",
+      "theorists": [],
+      "related_concepts": [
+        "Psychology",
+        "Retrieval and spacing",
+        "Information processing",
+        "Social cognitive and developmental approaches"
+      ],
+      "tags": [
+        "cognition",
+        "development",
+        "behavior",
+        "psychological theory",
+        "theories"
+      ],
+      "path": "documents/psychology/theories/associative_learning.html",
+      "parent": "documents/psychology.html",
+      "order": 4
+    },
+    {
+      "title": "Autonomic organization",
+      "description": "Sympathetic and parasympathetic routes differ in anatomy and target effects. The effect depends on organ and receptor, and some organs have uneven input.",
+      "primary_topic": "Nervous System",
+      "theorists": [],
+      "related_concepts": [
+        "Nervous System",
+        "Ionic model of excitability",
+        "Reflex arc",
+        "Homeostatic feedback"
+      ],
+      "tags": [
+        "neuroanatomy",
+        "sensory pathways",
+        "reflexes",
+        "autonomic regulation",
+        "theories"
+      ],
+      "path": "documents/nervous_system/theories/autonomic_organization.html",
+      "parent": "documents/nervous_system.html",
+      "order": 6
+    },
+    {
+      "title": "Bayesian inference",
+      "description": "Combines a prior and likelihood into a posterior distribution. Quantify how reasonable alternative assumptions change the conclusion.",
+      "primary_topic": "Statistics",
+      "theorists": [],
+      "related_concepts": [
+        "Statistics",
+        "Counterfactual causal inference",
+        "Frequentist inference",
+        "Regression and prediction"
+      ],
+      "tags": [
+        "inference",
+        "uncertainty",
+        "regression",
+        "p-values",
+        "theories"
+      ],
+      "path": "documents/statistics/theories/bayesian_inference.html",
+      "parent": "documents/statistics.html",
+      "order": 5
+    },
+    {
       "title": "Building a Recovery Support Network",
       "description": "Ask for specific help and build a network that can support you through different situations.",
       "primary_topic": "Addiction",
@@ -113,6 +223,50 @@
       "path": "documents/addiction/building_routines_that_support_recovery.html",
       "parent": "documents/addiction.html",
       "order": 8
+    },
+    {
+      "title": "Cognitive load theory",
+      "description": "Working memory limits influence instructional design. Beginners may benefit from worked solutions, while too much guidance can become redundant as expertise grows.",
+      "primary_topic": "Learning Science",
+      "theorists": [],
+      "related_concepts": [
+        "Learning Science",
+        "Encoding specificity",
+        "Retrieval and spacing",
+        "Transfer and prior knowledge"
+      ],
+      "tags": [
+        "retrieval practice",
+        "spacing",
+        "feedback",
+        "transfer",
+        "theories"
+      ],
+      "path": "documents/learning_science/theories/cognitive_load_theory.html",
+      "parent": "documents/learning_science.html",
+      "order": 5
+    },
+    {
+      "title": "Conflict and stratification",
+      "description": "Examines how resources, authority, and competing interests distribute opportunities and burdens.",
+      "primary_topic": "Sociology",
+      "theorists": [],
+      "related_concepts": [
+        "Sociology",
+        "Interpretive and mixed methods",
+        "Functionalism",
+        "Symbolic interactionism"
+      ],
+      "tags": [
+        "institutions",
+        "culture",
+        "stratification",
+        "social structure",
+        "theories"
+      ],
+      "path": "documents/sociology/theories/conflict_and_stratification.html",
+      "parent": "documents/sociology.html",
+      "order": 5
     },
     {
       "title": "Consciousness",
@@ -198,6 +352,137 @@
       "order": 3
     },
     {
+      "title": "Counterfactual causal inference",
+      "description": "A causal effect contrasts outcomes under different interventions. Designs use assumptions to build a comparison for the unobserved alternative.",
+      "primary_topic": "Research Methods",
+      "theorists": [],
+      "related_concepts": [
+        "Research Methods",
+        "Regression and prediction",
+        "Measurement validity",
+        "Interpretive and mixed methods"
+      ],
+      "tags": [
+        "study design",
+        "measurement",
+        "causal inference",
+        "mixed methods",
+        "theories"
+      ],
+      "path": "documents/research_methods/theories/counterfactual_causal_inference.html",
+      "parent": "documents/research_methods.html",
+      "order": 4
+    },
+    {
+      "title": "Cue-utilization account",
+      "description": "People infer learning from cues such as ease of processing. A cue that predicts success with notes may give a poor estimate of delayed recall.",
+      "primary_topic": "Metacognition",
+      "theorists": [],
+      "related_concepts": [
+        "Metacognition",
+        "Interference and reconstruction",
+        "Monitoring and control",
+        "Metacognitive knowledge"
+      ],
+      "tags": [
+        "self-regulation",
+        "confidence calibration",
+        "judgments of learning",
+        "theories"
+      ],
+      "path": "documents/metacognition/theories/cue_utilization_account.html",
+      "parent": "documents/metacognition.html",
+      "order": 5
+    },
+    {
+      "title": "Deductive and inductive reasoning",
+      "description": "Deductive validity concerns whether true premises guarantee truth of the conclusion. Inductive evidence supports a conclusion to a degree.",
+      "primary_topic": "Philosophy",
+      "theorists": [],
+      "related_concepts": [
+        "Philosophy",
+        "Measurement validity",
+        "Theories of justification",
+        "Normative ethics"
+      ],
+      "tags": [
+        "epistemology",
+        "logic",
+        "ethics",
+        "metaphysics",
+        "theories"
+      ],
+      "path": "documents/philosophy/theories/deductive_and_inductive_reasoning.html",
+      "parent": "documents/philosophy.html",
+      "order": 4
+    },
+    {
+      "title": "Distributed processing",
+      "description": "Specialized areas interact through networks. Task-related activity in one area can reflect inputs, outputs, or a computation distributed across areas.",
+      "primary_topic": "Neuroscience",
+      "theorists": [],
+      "related_concepts": [
+        "Neuroscience",
+        "Reflex arc",
+        "Ionic model of excitability",
+        "Activity-dependent plasticity"
+      ],
+      "tags": [
+        "action potentials",
+        "synapses",
+        "neural circuits",
+        "cognition",
+        "theories"
+      ],
+      "path": "documents/neuroscience/theories/distributed_processing.html",
+      "parent": "documents/neuroscience.html",
+      "order": 6
+    },
+    {
+      "title": "Encoding specificity",
+      "description": "Retrieval probability depends in part on the match between available cues and how the information was encoded.",
+      "primary_topic": "Memory",
+      "theorists": [],
+      "related_concepts": [
+        "Memory",
+        "Retrieval and spacing",
+        "Working-memory model",
+        "Interference and reconstruction"
+      ],
+      "tags": [
+        "encoding",
+        "working memory",
+        "retrieval",
+        "interference",
+        "theories"
+      ],
+      "path": "documents/memory/theories/encoding_specificity.html",
+      "parent": "documents/memory.html",
+      "order": 5
+    },
+    {
+      "title": "Expectancy–value accounts",
+      "description": "Expectations of success, perceived value, and costs influence choices. A goal can matter while its next step feels infeasible.",
+      "primary_topic": "Motivation",
+      "theorists": [],
+      "related_concepts": [
+        "Motivation",
+        "Social cognitive and developmental approaches",
+        "Self-determination theory",
+        "Goal-setting theory"
+      ],
+      "tags": [
+        "goals",
+        "identity",
+        "self-determination theory",
+        "goal pursuit",
+        "theories"
+      ],
+      "path": "documents/motivation/theories/expectancy_value_accounts.html",
+      "parent": "documents/motivation.html",
+      "order": 5
+    },
+    {
       "title": "Finding Treatment and Preparing for the First Appointment",
       "description": "Compare levels of care and prepare the information and questions that help a first appointment go well.",
       "primary_topic": "Addiction",
@@ -213,6 +498,94 @@
       "path": "documents/addiction/finding_treatment_and_preparing_for_the_first_appointment.html",
       "parent": "documents/addiction.html",
       "order": 4
+    },
+    {
+      "title": "Frequentist inference",
+      "description": "Uses the behavior of a procedure under repeated sampling. Coverage is a property of the confidence-interval procedure under its assumptions.",
+      "primary_topic": "Statistics",
+      "theorists": [],
+      "related_concepts": [
+        "Statistics",
+        "Counterfactual causal inference",
+        "Bayesian inference",
+        "Regression and prediction"
+      ],
+      "tags": [
+        "inference",
+        "uncertainty",
+        "regression",
+        "p-values",
+        "theories"
+      ],
+      "path": "documents/statistics/theories/frequentist_inference.html",
+      "parent": "documents/statistics.html",
+      "order": 4
+    },
+    {
+      "title": "Functionalism",
+      "description": "Examines how institutions contribute to order, coordination, or unintended dysfunctions.",
+      "primary_topic": "Sociology",
+      "theorists": [],
+      "related_concepts": [
+        "Sociology",
+        "Interpretive and mixed methods",
+        "Conflict and stratification",
+        "Symbolic interactionism"
+      ],
+      "tags": [
+        "institutions",
+        "culture",
+        "stratification",
+        "social structure",
+        "theories"
+      ],
+      "path": "documents/sociology/theories/functionalism.html",
+      "parent": "documents/sociology.html",
+      "order": 4
+    },
+    {
+      "title": "Global neuronal workspace",
+      "description": "A representation becomes widely available to brain systems. Different versions specify testable predictions about sustained or widespread activity.",
+      "primary_topic": "Consciousness",
+      "theorists": [],
+      "related_concepts": [
+        "Consciousness",
+        "Distributed processing",
+        "Integrated information theory",
+        "Higher-order accounts"
+      ],
+      "tags": [
+        "subjective experience",
+        "conscious access",
+        "global workspace",
+        "integrated information",
+        "theories"
+      ],
+      "path": "documents/consciousness/theories/global_neuronal_workspace.html",
+      "parent": "documents/consciousness.html",
+      "order": 4
+    },
+    {
+      "title": "Goal-setting theory",
+      "description": "Specific goals and feedback can direct effort. For unfamiliar and complex tasks, learning goals can help while a performance target alone may distract.",
+      "primary_topic": "Motivation",
+      "theorists": [],
+      "related_concepts": [
+        "Motivation",
+        "Social cognitive and developmental approaches",
+        "Self-determination theory",
+        "Expectancy–value accounts"
+      ],
+      "tags": [
+        "goals",
+        "identity",
+        "self-determination theory",
+        "goal pursuit",
+        "theories"
+      ],
+      "path": "documents/motivation/theories/goal_setting_theory.html",
+      "parent": "documents/motivation.html",
+      "order": 6
     },
     {
       "title": "Handling a Lapse and Updating Your Plan",
@@ -232,6 +605,50 @@
       "order": 7
     },
     {
+      "title": "Higher-order accounts",
+      "description": "Propose that a mental state is conscious through a relevant higher-order representation. Accounts differ on what form that representation takes.",
+      "primary_topic": "Consciousness",
+      "theorists": [],
+      "related_concepts": [
+        "Consciousness",
+        "Distributed processing",
+        "Global neuronal workspace",
+        "Integrated information theory"
+      ],
+      "tags": [
+        "subjective experience",
+        "conscious access",
+        "global workspace",
+        "integrated information",
+        "theories"
+      ],
+      "path": "documents/consciousness/theories/higher_order_accounts.html",
+      "parent": "documents/consciousness.html",
+      "order": 6
+    },
+    {
+      "title": "Homeostatic feedback",
+      "description": "A measured change evokes compensation that can limit the original disturbance. The system regulates within workable ranges rather than around a perfectly static value.",
+      "primary_topic": "Nervous System",
+      "theorists": [],
+      "related_concepts": [
+        "Nervous System",
+        "Ionic model of excitability",
+        "Reflex arc",
+        "Autonomic organization"
+      ],
+      "tags": [
+        "neuroanatomy",
+        "sensory pathways",
+        "reflexes",
+        "autonomic regulation",
+        "theories"
+      ],
+      "path": "documents/nervous_system/theories/homeostatic_feedback.html",
+      "parent": "documents/nervous_system.html",
+      "order": 5
+    },
+    {
       "title": "Identifying Triggers and Changing Your Environment",
       "description": "Recognize recurring cues and make safer alternatives easier to choose.",
       "primary_topic": "Addiction",
@@ -247,6 +664,138 @@
       "path": "documents/addiction/identifying_triggers_and_changing_your_environment.html",
       "parent": "documents/addiction.html",
       "order": 3
+    },
+    {
+      "title": "Incentive sensitization",
+      "description": "Heightened cue-triggered wanting can help explain persistent seeking even when the person reports less pleasure.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction",
+        "Associative learning",
+        "Reinforcement and cue learning",
+        "Addiction cycle models"
+      ],
+      "tags": [
+        "substance use disorder",
+        "reinforcement",
+        "craving",
+        "recovery",
+        "theories"
+      ],
+      "path": "documents/addiction/theories/incentive_sensitization.html",
+      "parent": "documents/addiction.html",
+      "order": 14
+    },
+    {
+      "title": "Information processing",
+      "description": "Cognitive models break a task into operations such as attention, encoding, and decision. The operations can produce different patterns of errors.",
+      "primary_topic": "Psychology",
+      "theorists": [],
+      "related_concepts": [
+        "Psychology",
+        "Retrieval and spacing",
+        "Associative learning",
+        "Social cognitive and developmental approaches"
+      ],
+      "tags": [
+        "cognition",
+        "development",
+        "behavior",
+        "psychological theory",
+        "theories"
+      ],
+      "path": "documents/psychology/theories/information_processing.html",
+      "parent": "documents/psychology.html",
+      "order": 5
+    },
+    {
+      "title": "Integrated information theory",
+      "description": "Links experience to intrinsic causal organization. Tests depend on how the theory’s quantities and predictions are operationalized.",
+      "primary_topic": "Consciousness",
+      "theorists": [],
+      "related_concepts": [
+        "Consciousness",
+        "Distributed processing",
+        "Global neuronal workspace",
+        "Higher-order accounts"
+      ],
+      "tags": [
+        "subjective experience",
+        "conscious access",
+        "global workspace",
+        "integrated information",
+        "theories"
+      ],
+      "path": "documents/consciousness/theories/integrated_information_theory.html",
+      "parent": "documents/consciousness.html",
+      "order": 5
+    },
+    {
+      "title": "Interference and reconstruction",
+      "description": "Competing memories can impair access, and present context can reshape what is reconstructed. A confident report can still contain errors.",
+      "primary_topic": "Memory",
+      "theorists": [],
+      "related_concepts": [
+        "Memory",
+        "Retrieval and spacing",
+        "Working-memory model",
+        "Encoding specificity"
+      ],
+      "tags": [
+        "encoding",
+        "working memory",
+        "retrieval",
+        "interference",
+        "theories"
+      ],
+      "path": "documents/memory/theories/interference_and_reconstruction.html",
+      "parent": "documents/memory.html",
+      "order": 6
+    },
+    {
+      "title": "Interpretive and mixed methods",
+      "description": "Interviews and observations can explain meaning and process. Quantitative comparisons can address distribution or magnitude when sampling and design support them.",
+      "primary_topic": "Research Methods",
+      "theorists": [],
+      "related_concepts": [
+        "Research Methods",
+        "Regression and prediction",
+        "Counterfactual causal inference",
+        "Measurement validity"
+      ],
+      "tags": [
+        "study design",
+        "measurement",
+        "causal inference",
+        "mixed methods",
+        "theories"
+      ],
+      "path": "documents/research_methods/theories/interpretive_and_mixed_methods.html",
+      "parent": "documents/research_methods.html",
+      "order": 6
+    },
+    {
+      "title": "Ionic model of excitability",
+      "description": "Voltage-sensitive conductances help generate and propagate action potentials. At the circuit level, input timing and cellular context also affect firing.",
+      "primary_topic": "Neuroscience",
+      "theorists": [],
+      "related_concepts": [
+        "Neuroscience",
+        "Reflex arc",
+        "Activity-dependent plasticity",
+        "Distributed processing"
+      ],
+      "tags": [
+        "action potentials",
+        "synapses",
+        "neural circuits",
+        "cognition",
+        "theories"
+      ],
+      "path": "documents/neuroscience/theories/ionic_model_of_excitability.html",
+      "parent": "documents/neuroscience.html",
+      "order": 4
     },
     {
       "title": "Learning Science",
@@ -343,6 +892,28 @@
       "path": "documents/addiction/managing_cravings_and_urges.html",
       "parent": "documents/addiction.html",
       "order": 2
+    },
+    {
+      "title": "Measurement validity",
+      "description": "Evidence must support the intended interpretation of a measure. Consistent responses alone cannot establish what it measures.",
+      "primary_topic": "Research Methods",
+      "theorists": [],
+      "related_concepts": [
+        "Research Methods",
+        "Regression and prediction",
+        "Counterfactual causal inference",
+        "Interpretive and mixed methods"
+      ],
+      "tags": [
+        "study design",
+        "measurement",
+        "causal inference",
+        "mixed methods",
+        "theories"
+      ],
+      "path": "documents/research_methods/theories/measurement_validity.html",
+      "parent": "documents/research_methods.html",
+      "order": 5
     },
     {
       "title": "Memory",
@@ -502,6 +1073,48 @@
       "path": "documents/metacognition/practical_approaches.html",
       "parent": "documents/metacognition.html",
       "order": 3
+    },
+    {
+      "title": "Metacognitive knowledge",
+      "description": "Knowledge about people, tasks, and strategies helps make an informed choice, while experiences such as confusion can signal that a particular task needs attention.",
+      "primary_topic": "Metacognition",
+      "theorists": [],
+      "related_concepts": [
+        "Metacognition",
+        "Interference and reconstruction",
+        "Monitoring and control",
+        "Cue-utilization account"
+      ],
+      "tags": [
+        "self-regulation",
+        "confidence calibration",
+        "judgments of learning",
+        "theories"
+      ],
+      "path": "documents/metacognition/theories/metacognitive_knowledge.html",
+      "parent": "documents/metacognition.html",
+      "order": 6
+    },
+    {
+      "title": "Monitoring and control",
+      "description": "A learner judges current performance and uses that judgment to allocate effort. Control decisions can change the evidence available at the next check.",
+      "primary_topic": "Metacognition",
+      "theorists": [],
+      "related_concepts": [
+        "Metacognition",
+        "Interference and reconstruction",
+        "Cue-utilization account",
+        "Metacognitive knowledge"
+      ],
+      "tags": [
+        "self-regulation",
+        "confidence calibration",
+        "judgments of learning",
+        "theories"
+      ],
+      "path": "documents/metacognition/theories/monitoring_and_control.html",
+      "parent": "documents/metacognition.html",
+      "order": 4
     },
     {
       "title": "Motivation",
@@ -745,6 +1358,28 @@
       "order": 3
     },
     {
+      "title": "Normative ethics",
+      "description": "Consequentialism emphasizes outcomes, deontology duties or constraints, and virtue ethics character and practical judgment.",
+      "primary_topic": "Philosophy",
+      "theorists": [],
+      "related_concepts": [
+        "Philosophy",
+        "Measurement validity",
+        "Deductive and inductive reasoning",
+        "Theories of justification"
+      ],
+      "tags": [
+        "epistemology",
+        "logic",
+        "ethics",
+        "metaphysics",
+        "theories"
+      ],
+      "path": "documents/philosophy/theories/normative_ethics.html",
+      "parent": "documents/philosophy.html",
+      "order": 6
+    },
+    {
       "title": "Philosophy",
       "description": "Analyze arguments about knowledge, reasoning, ethics, and what exists.",
       "primary_topic": "Philosophy",
@@ -919,6 +1554,72 @@
       "order": 1
     },
     {
+      "title": "Reflex arc",
+      "description": "Receptors detect changes, sensory fibers carry input, and integration circuits recruit outputs. Spinal and autonomic reflexes use different outputs.",
+      "primary_topic": "Nervous System",
+      "theorists": [],
+      "related_concepts": [
+        "Nervous System",
+        "Ionic model of excitability",
+        "Homeostatic feedback",
+        "Autonomic organization"
+      ],
+      "tags": [
+        "neuroanatomy",
+        "sensory pathways",
+        "reflexes",
+        "autonomic regulation",
+        "theories"
+      ],
+      "path": "documents/nervous_system/theories/reflex_arc.html",
+      "parent": "documents/nervous_system.html",
+      "order": 4
+    },
+    {
+      "title": "Regression and prediction",
+      "description": "Models a relationship between an outcome and inputs. Prediction needs evaluation on future or held-out data, while causal interpretation needs a defensible design.",
+      "primary_topic": "Statistics",
+      "theorists": [],
+      "related_concepts": [
+        "Statistics",
+        "Counterfactual causal inference",
+        "Frequentist inference",
+        "Bayesian inference"
+      ],
+      "tags": [
+        "inference",
+        "uncertainty",
+        "regression",
+        "p-values",
+        "theories"
+      ],
+      "path": "documents/statistics/theories/regression_and_prediction.html",
+      "parent": "documents/statistics.html",
+      "order": 6
+    },
+    {
+      "title": "Reinforcement and cue learning",
+      "description": "Immediate reward or relief can strengthen a behavior. Repeated pairings can make settings and feelings cues for use.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction",
+        "Associative learning",
+        "Incentive sensitization",
+        "Addiction cycle models"
+      ],
+      "tags": [
+        "substance use disorder",
+        "reinforcement",
+        "craving",
+        "recovery",
+        "theories"
+      ],
+      "path": "documents/addiction/theories/reinforcement_and_cue_learning.html",
+      "parent": "documents/addiction.html",
+      "order": 13
+    },
+    {
       "title": "Research Methods",
       "description": "Match a study design to its question and assess what the resulting evidence can establish.",
       "primary_topic": "Research Methods",
@@ -997,6 +1698,72 @@
       "path": "documents/research_methods/practical_approaches.html",
       "parent": "documents/research_methods.html",
       "order": 3
+    },
+    {
+      "title": "Retrieval and spacing",
+      "description": "Generating an answer and distributing practice can improve later access to learned material. Test retention after a delay and account for feedback.",
+      "primary_topic": "Learning Science",
+      "theorists": [],
+      "related_concepts": [
+        "Learning Science",
+        "Encoding specificity",
+        "Cognitive load theory",
+        "Transfer and prior knowledge"
+      ],
+      "tags": [
+        "retrieval practice",
+        "spacing",
+        "feedback",
+        "transfer",
+        "theories"
+      ],
+      "path": "documents/learning_science/theories/retrieval_and_spacing.html",
+      "parent": "documents/learning_science.html",
+      "order": 4
+    },
+    {
+      "title": "Self-determination theory",
+      "description": "Autonomy, competence, and relatedness help explain how people endorse and sustain activities.",
+      "primary_topic": "Motivation",
+      "theorists": [],
+      "related_concepts": [
+        "Motivation",
+        "Social cognitive and developmental approaches",
+        "Expectancy–value accounts",
+        "Goal-setting theory"
+      ],
+      "tags": [
+        "goals",
+        "identity",
+        "self-determination theory",
+        "goal pursuit",
+        "theories"
+      ],
+      "path": "documents/motivation/theories/self_determination_theory.html",
+      "parent": "documents/motivation.html",
+      "order": 4
+    },
+    {
+      "title": "Social cognitive and developmental approaches",
+      "description": "Behavior reflects interactions among the person, experience, and setting. Developmental accounts examine changes across time and context.",
+      "primary_topic": "Psychology",
+      "theorists": [],
+      "related_concepts": [
+        "Psychology",
+        "Retrieval and spacing",
+        "Associative learning",
+        "Information processing"
+      ],
+      "tags": [
+        "cognition",
+        "development",
+        "behavior",
+        "psychological theory",
+        "theories"
+      ],
+      "path": "documents/psychology/theories/social_cognitive_and_developmental_approaches.html",
+      "parent": "documents/psychology.html",
+      "order": 6
     },
     {
       "title": "Sociology",
@@ -1178,6 +1945,72 @@
       "order": 9
     },
     {
+      "title": "Symbolic interactionism",
+      "description": "Examines how people construct meaning and negotiate identities in face-to-face situations.",
+      "primary_topic": "Sociology",
+      "theorists": [],
+      "related_concepts": [
+        "Sociology",
+        "Interpretive and mixed methods",
+        "Functionalism",
+        "Conflict and stratification"
+      ],
+      "tags": [
+        "institutions",
+        "culture",
+        "stratification",
+        "social structure",
+        "theories"
+      ],
+      "path": "documents/sociology/theories/symbolic_interactionism.html",
+      "parent": "documents/sociology.html",
+      "order": 6
+    },
+    {
+      "title": "Theories of justification",
+      "description": "Foundationalist accounts distinguish basic beliefs, while coherentist accounts emphasize support within an interconnected system of beliefs.",
+      "primary_topic": "Philosophy",
+      "theorists": [],
+      "related_concepts": [
+        "Philosophy",
+        "Measurement validity",
+        "Deductive and inductive reasoning",
+        "Normative ethics"
+      ],
+      "tags": [
+        "epistemology",
+        "logic",
+        "ethics",
+        "metaphysics",
+        "theories"
+      ],
+      "path": "documents/philosophy/theories/theories_of_justification.html",
+      "parent": "documents/philosophy.html",
+      "order": 5
+    },
+    {
+      "title": "Transfer and prior knowledge",
+      "description": "Learners must recognize what a new case shares with an old one. Contrasting examples can expose structure while surfacing misconceptions.",
+      "primary_topic": "Learning Science",
+      "theorists": [],
+      "related_concepts": [
+        "Learning Science",
+        "Encoding specificity",
+        "Retrieval and spacing",
+        "Cognitive load theory"
+      ],
+      "tags": [
+        "retrieval practice",
+        "spacing",
+        "feedback",
+        "transfer",
+        "theories"
+      ],
+      "path": "documents/learning_science/theories/transfer_and_prior_knowledge.html",
+      "parent": "documents/learning_science.html",
+      "order": 6
+    },
+    {
       "title": "Withdrawal Safety and Harm Reduction",
       "description": "Recognize when to seek medical help and know what to do in a suspected opioid overdose.",
       "primary_topic": "Addiction",
@@ -1194,6 +2027,28 @@
       "path": "documents/addiction/withdrawal_safety_and_harm_reduction.html",
       "parent": "documents/addiction.html",
       "order": 5
+    },
+    {
+      "title": "Working-memory model",
+      "description": "A limited set of processes maintains and manipulates information during tasks. Verbal and visuospatial demands can interfere differently.",
+      "primary_topic": "Memory",
+      "theorists": [],
+      "related_concepts": [
+        "Memory",
+        "Retrieval and spacing",
+        "Encoding specificity",
+        "Interference and reconstruction"
+      ],
+      "tags": [
+        "encoding",
+        "working memory",
+        "retrieval",
+        "interference",
+        "theories"
+      ],
+      "path": "documents/memory/theories/working_memory_model.html",
+      "parent": "documents/memory.html",
+      "order": 4
     }
   ]
 }

@@ -131,6 +131,11 @@
     }
     #back-to-index { display: inline-block; margin-bottom: .45rem; }
     #back-to-index[hidden] { display: none; }
+    .topic-intro { margin: .3rem 0 .6rem; }
+    .topic-intro p { margin: .25rem 0; }
+    .topic-intro strong { color: var(--text); }
+    .topic-practice { border-inline-start: 2px solid var(--accent); padding-inline-start: .6rem; }
+    .topic-links { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
     .guide-children { margin-left: .75rem; padding-left: .65rem; border-left: 1px solid var(--line); }
     .guide-children .entry { padding-block: .3rem; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -204,6 +209,211 @@
         azNav: document.getElementById('az-nav'), status: document.getElementById('library-status'),
         summary: document.getElementById('active-summary'), directory: document.getElementById('directory'), updated: document.getElementById('updated-at')
       };
+      const topicLearning = {
+  "metacognition": {
+    "summary": "Learn to check what you understand, calibrate confidence, and choose a better learning strategy.",
+    "scenario": "A learner feels confident after rereading a policy but misses an exception on a closed-book question.",
+    "application": "Estimate confidence before seeing feedback. Compare confidence and accuracy across several items and separate errors of recall from errors of application.",
+    "related": [
+      [
+        "Memory",
+        "memory"
+      ],
+      [
+        "Learning Science",
+        "learning_science"
+      ]
+    ]
+  },
+  "learning_science": {
+    "summary": "Explore how practice, feedback, and context shape retention and transfer.",
+    "scenario": "A team can follow a demonstration but struggles when asked to solve a new case without the instructor.",
+    "application": "Give learners a worked example, a faded example with a missing step, and a delayed case with different surface details. Score reasoning as well as completion.",
+    "related": [
+      [
+        "Memory",
+        "memory"
+      ],
+      [
+        "Metacognition",
+        "metacognition"
+      ]
+    ]
+  },
+  "neuroscience": {
+    "summary": "Follow neural signals from individual cells to circuits and examine how researchers connect brain activity to cognition.",
+    "scenario": "A brain region shows stronger activity during a difficult memory task than during an easy perception task.",
+    "application": "Match response demands, vary memory load separately, and identify which measurements can resolve timing, location, or necessity.",
+    "related": [
+      [
+        "Nervous System",
+        "nervous_system"
+      ],
+      [
+        "Consciousness",
+        "consciousness"
+      ]
+    ]
+  },
+  "nervous_system": {
+    "summary": "Trace sensory, motor, and autonomic pathways and see how they coordinate movement and internal regulation.",
+    "scenario": "Standing changes blood distribution, and the body adjusts without a deliberate decision.",
+    "application": "Draw the sensory receptor, integration center, and output targets. Use a separate branch for the responding heart and vessels.",
+    "related": [
+      [
+        "Neuroscience",
+        "neuroscience"
+      ],
+      [
+        "Psychology",
+        "psychology"
+      ]
+    ]
+  },
+  "psychology": {
+    "summary": "Compare explanations of thought and behavior across cognition, development, and social context.",
+    "scenario": "A learner repeatedly misses instructions when completing a time-pressured task.",
+    "application": "Test whether visible instructions, reduced task load, or a change in feedback alters errors. Measure the step that fails.",
+    "related": [
+      [
+        "Learning Science",
+        "learning_science"
+      ],
+      [
+        "Neuroscience",
+        "neuroscience"
+      ],
+      [
+        "Sociology",
+        "sociology"
+      ],
+      [
+        "Research Methods",
+        "research_methods"
+      ]
+    ]
+  },
+  "memory": {
+    "summary": "Understand encoding, retrieval, and forgetting, and design practice that makes knowledge easier to use later.",
+    "scenario": "A worker recalls the old approval rule when a case calls for the updated rule.",
+    "application": "Practice choosing between old and new rules in varied cases, then retest without cues after a delay.",
+    "related": [
+      [
+        "Learning Science",
+        "learning_science"
+      ],
+      [
+        "Metacognition",
+        "metacognition"
+      ]
+    ]
+  },
+  "sociology": {
+    "summary": "Examine how institutions, culture, and inequality shape social life across levels of analysis.",
+    "scenario": "Attendance at a flood-planning meeting is low in neighborhoods with inflexible work schedules and limited transportation.",
+    "application": "Pair attendance records with interviews and compare participation across meeting times and formats. Include residents who never attended.",
+    "related": [
+      [
+        "Research Methods",
+        "research_methods"
+      ],
+      [
+        "Psychology",
+        "psychology"
+      ]
+    ]
+  },
+  "research_methods": {
+    "summary": "Match a study design to its question and assess what the resulting evidence can establish.",
+    "scenario": "A preparedness program is followed by higher reported participation in some neighborhoods.",
+    "application": "Define the outcome and comparison population, inspect pre-program patterns, and check for concurrent changes or spillovers.",
+    "related": [
+      [
+        "Statistics",
+        "statistics"
+      ],
+      [
+        "Sociology",
+        "sociology"
+      ]
+    ]
+  },
+  "statistics": {
+    "summary": "Use distributions, estimates, uncertainty intervals, and models to draw defensible conclusions from data.",
+    "scenario": "A report claims a statistically significant improvement in case-processing times.",
+    "application": "Ask for the estimated difference, interval, raw distribution, and study design. Compare the interval with a practically meaningful change.",
+    "related": [
+      [
+        "Research Methods",
+        "research_methods"
+      ]
+    ]
+  },
+  "philosophy": {
+    "summary": "Analyze arguments about knowledge, reasoning, ethics, and what exists.",
+    "scenario": "A decision team calls a procedure fair because everyone follows it, although access differs markedly.",
+    "application": "Identify the empirical claims and the moral premise. Test the premise against a case where uniform procedure produces systematically unequal access.",
+    "related": [
+      [
+        "Research Methods",
+        "research_methods"
+      ],
+      [
+        "Consciousness",
+        "consciousness"
+      ]
+    ]
+  },
+  "consciousness": {
+    "summary": "Distinguish subjective experience from its observable indicators and compare leading explanatory theories.",
+    "scenario": "A participant reports seeing a masked image on some trials but not others.",
+    "application": "Compare reports with task performance and control for attention and reporting demands. State whether the claim concerns experience, access, or wakefulness.",
+    "related": [
+      [
+        "Neuroscience",
+        "neuroscience"
+      ],
+      [
+        "Philosophy",
+        "philosophy"
+      ]
+    ]
+  },
+  "motivation": {
+    "summary": "Examine how goals, identity, expected outcomes, and social conditions influence action and persistence.",
+    "scenario": "A person values a training goal and frequently intends to practice, but starts only on weekends.",
+    "application": "Check feasibility, confidence, and competing demands. Change one condition and track starts separately from completion.",
+    "related": [
+      [
+        "Psychology",
+        "psychology"
+      ],
+      [
+        "Learning Science",
+        "learning_science"
+      ]
+    ]
+  },
+  "addiction": {
+    "summary": "Understand how substance use can become persistent despite harm and how recovery support addresses multiple influences.",
+    "scenario": "A person wants to reduce substance use but keeps encountering the same high-risk setting after work.",
+    "application": "Map cues and access to support, and discuss a safe change plan with a qualified professional if withdrawal risk may be present.",
+    "related": [
+      [
+        "Psychology",
+        "psychology"
+      ],
+      [
+        "Neuroscience",
+        "neuroscience"
+      ],
+      [
+        "Motivation",
+        "motivation"
+      ]
+    ]
+  }
+};
       const topicRoute = new URLSearchParams(location.search).get('topic');
       const topicKey = doc => doc.path.slice('documents/'.length, -'.html'.length);
       const topicURL = doc => '?topic=' + encodeURIComponent(topicKey(doc));
@@ -418,29 +628,62 @@
         document.title = topic.title + ' · Knowledge Index';
         const guides = state.documents.filter(doc => doc.parent === topic.path)
           .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
-        ui.count.textContent = guides.length + (guides.length === 1 ? ' subtopic' : ' subtopics');
-        const overview = document.createElement('section');
-        overview.className = 'section';
-        const overviewHeading = document.createElement('h2');
-        overviewHeading.className = 'section-heading';
-        overviewHeading.textContent = 'General Knowledge';
-        overview.append(overviewHeading, createEntry(topic, topic.path, topic.title + ' Overview'));
-        ui.directory.append(overview);
-
-        if (!guides.length) return;
-        const subtopics = document.createElement('section');
-        subtopics.className = 'section';
-        const subtopicsHeading = document.createElement('h2');
-        subtopicsHeading.className = 'section-heading';
-        subtopicsHeading.textContent = 'Subtopics';
-        subtopics.append(subtopicsHeading);
-        const prefix = topic.title + ' — ';
-        for (const guide of guides) {
-          const label = guide.title.startsWith(prefix) ? guide.title.slice(prefix.length) : guide.title;
-          subtopics.append(createEntry(guide, guide.path, label));
+        ui.count.textContent = '';
+        const orientation = topicLearning[topicRoute];
+        if (orientation) {
+          const intro = document.createElement('div');
+          intro.className = 'topic-intro';
+          const definition = document.createElement('p');
+          definition.textContent = orientation.summary;
+          const example = document.createElement('p');
+          example.className = 'topic-practice';
+          const label = document.createElement('strong');
+          label.textContent = 'Try it on a case. ';
+          example.append(label, orientation.scenario + ' ' + orientation.application);
+          intro.append(definition, example);
+          ui.directory.append(intro);
         }
-        ui.directory.append(subtopics);
+
+        const prefix = topic.title + ' — ';
+        const labelFor = guide => guide.title.startsWith(prefix) ? guide.title.slice(prefix.length) : guide.title;
+        const sectionFor = (title, entries) => {
+          if (!entries.length) return;
+          const section = document.createElement('section');
+          section.className = 'section';
+          const heading = document.createElement('h2');
+          heading.className = 'section-heading';
+          heading.textContent = title;
+          section.append(heading, ...entries);
+          ui.directory.append(section);
+        };
+        const theoryIndex = guides.find(guide => guide.path.endsWith('/major_theories.html'));
+        const theories = guides.filter(guide => guide.path.includes('/theories/'));
+        const foundation = ['key_contributors.html', 'practical_approaches.html']
+          .map(name => guides.find(guide => guide.path.endsWith('/' + name))).filter(Boolean);
+        const more = guides.filter(guide => guide !== theoryIndex && !theories.includes(guide) && !foundation.includes(guide));
+
+        sectionFor('Start Here', [
+          createEntry(topic, topic.path, 'Read the Overview'),
+          ...foundation.map(guide => createEntry(guide, guide.path, labelFor(guide)))
+        ]);
+        sectionFor('Major Theories and Frameworks', [
+          ...(theoryIndex ? [createEntry(theoryIndex, theoryIndex.path, 'Compare the Theories')] : []),
+          ...theories.map(guide => createEntry(guide))
+        ]);
+        sectionFor('Practical Guides', more.map(guide => createEntry(guide)));
+        if (orientation?.related.length) {
+          const links = document.createElement('div');
+          links.className = 'topic-links';
+          for (const [label, key] of orientation.related) {
+            const link = document.createElement('a');
+            link.href = '?topic=' + encodeURIComponent(key);
+            link.textContent = label;
+            links.append(link);
+          }
+          sectionFor('Related Topics', [links]);
+        }
       }
+
       function renderDirectory(visible, filtering) {
         ui.directory.replaceChildren(); ui.directory.setAttribute('aria-busy', 'false');
         if (!state.loaded) { const loading = document.createElement('p'); loading.className = 'loading-state'; loading.textContent = 'Loading library…'; ui.directory.append(loading); return; }
