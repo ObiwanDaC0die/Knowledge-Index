@@ -19,7 +19,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/neuroscience/theories/activity_dependent_plasticity.html",
     "parent": "documents/neuroscience.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Addiction",
@@ -36,7 +37,8 @@ window.knowledgeIndex = [
       "craving",
       "recovery"
     ],
-    "path": "documents/addiction.html"
+    "path": "documents/addiction.html",
+    "kind": "topic"
   },
   {
     "title": "Addiction — Key Contributors",
@@ -61,7 +63,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/key_contributors.html",
     "parent": "documents/addiction.html",
-    "order": 11
+    "order": 11,
+    "kind": "contributors"
   },
   {
     "title": "Addiction — Major Theories and Frameworks",
@@ -80,7 +83,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/major_theories.html",
     "parent": "documents/addiction.html",
-    "order": 10
+    "order": 10,
+    "kind": "comparison"
   },
   {
     "title": "Addiction — Practical Approaches",
@@ -99,7 +103,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/practical_approaches.html",
     "parent": "documents/addiction.html",
-    "order": 12
+    "order": 12,
+    "kind": "practice"
   },
   {
     "title": "Addiction cycle models",
@@ -121,7 +126,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/theories/addiction_cycle_models.html",
     "parent": "documents/addiction.html",
-    "order": 15
+    "order": 15,
+    "kind": "theory"
   },
   {
     "title": "Associative learning",
@@ -143,7 +149,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/psychology/theories/associative_learning.html",
     "parent": "documents/psychology.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Autonomic organization",
@@ -165,7 +172,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/nervous_system/theories/autonomic_organization.html",
     "parent": "documents/nervous_system.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Bayesian inference",
@@ -187,7 +195,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/statistics/theories/bayesian_inference.html",
     "parent": "documents/statistics.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Building a Recovery Support Network",
@@ -204,7 +213,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/building_a_recovery_support_network.html",
     "parent": "documents/addiction.html",
-    "order": 6
+    "order": 6,
+    "kind": "guide"
   },
   {
     "title": "Building Routines That Support Recovery",
@@ -221,7 +231,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/building_routines_that_support_recovery.html",
     "parent": "documents/addiction.html",
-    "order": 8
+    "order": 8,
+    "kind": "guide"
   },
   {
     "title": "Cognitive load theory",
@@ -243,7 +254,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/learning_science/theories/cognitive_load_theory.html",
     "parent": "documents/learning_science.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Conflict and stratification",
@@ -265,7 +277,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/sociology/theories/conflict_and_stratification.html",
     "parent": "documents/sociology.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Consciousness",
@@ -286,7 +299,8 @@ window.knowledgeIndex = [
       "global workspace",
       "integrated information"
     ],
-    "path": "documents/consciousness.html"
+    "path": "documents/consciousness.html",
+    "kind": "topic"
   },
   {
     "title": "Consciousness — Key Contributors",
@@ -310,7 +324,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/consciousness/key_contributors.html",
     "parent": "documents/consciousness.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Consciousness — Major Theories and Frameworks",
@@ -329,7 +344,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/consciousness/major_theories.html",
     "parent": "documents/consciousness.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Consciousness — Practical Approaches",
@@ -348,7 +364,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/consciousness/practical_approaches.html",
     "parent": "documents/consciousness.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Counterfactual causal inference",
@@ -370,7 +387,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/research_methods/theories/counterfactual_causal_inference.html",
     "parent": "documents/research_methods.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Cue-utilization account",
@@ -391,7 +409,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/metacognition/theories/cue_utilization_account.html",
     "parent": "documents/metacognition.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Deductive and inductive reasoning",
@@ -413,7 +432,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/philosophy/theories/deductive_and_inductive_reasoning.html",
     "parent": "documents/philosophy.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Distributed processing",
@@ -435,13 +455,17 @@ window.knowledgeIndex = [
     ],
     "path": "documents/neuroscience/theories/distributed_processing.html",
     "parent": "documents/neuroscience.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Encoding specificity",
-    "description": "Retrieval probability depends in part on the match between available cues and how the information was encoded.",
+    "description": "Why the right cue can bring back something you could not recall moments earlier.",
     "primary_topic": "Memory",
-    "theorists": [],
+    "theorists": [
+      "Endel Tulving",
+      "Donald M. Thomson"
+    ],
     "related_concepts": [
       "Memory",
       "Retrieval and spacing",
@@ -457,7 +481,17 @@ window.knowledgeIndex = [
     ],
     "path": "documents/memory/theories/encoding_specificity.html",
     "parent": "documents/memory.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory",
+    "aliases": [
+      "encoding specificity principle",
+      "retrieval cues",
+      "cue-dependent recall"
+    ],
+    "connections": [
+      "documents/memory/theories/interference_and_reconstruction.html",
+      "documents/learning_science/theories/retrieval_and_spacing.html"
+    ]
   },
   {
     "title": "Expectancy–value accounts",
@@ -479,7 +513,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/motivation/theories/expectancy_value_accounts.html",
     "parent": "documents/motivation.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Finding Treatment and Preparing for the First Appointment",
@@ -496,7 +531,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/finding_treatment_and_preparing_for_the_first_appointment.html",
     "parent": "documents/addiction.html",
-    "order": 4
+    "order": 4,
+    "kind": "guide"
   },
   {
     "title": "Frequentist inference",
@@ -518,7 +554,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/statistics/theories/frequentist_inference.html",
     "parent": "documents/statistics.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Functionalism",
@@ -540,7 +577,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/sociology/theories/functionalism.html",
     "parent": "documents/sociology.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Global neuronal workspace",
@@ -562,7 +600,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/consciousness/theories/global_neuronal_workspace.html",
     "parent": "documents/consciousness.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Goal-setting theory",
@@ -584,7 +623,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/motivation/theories/goal_setting_theory.html",
     "parent": "documents/motivation.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Handling a Lapse and Updating Your Plan",
@@ -601,7 +641,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/handling_a_lapse_and_updating_your_plan.html",
     "parent": "documents/addiction.html",
-    "order": 7
+    "order": 7,
+    "kind": "guide"
   },
   {
     "title": "Higher-order accounts",
@@ -623,7 +664,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/consciousness/theories/higher_order_accounts.html",
     "parent": "documents/consciousness.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Homeostatic feedback",
@@ -645,7 +687,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/nervous_system/theories/homeostatic_feedback.html",
     "parent": "documents/nervous_system.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Identifying Triggers and Changing Your Environment",
@@ -662,7 +705,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/identifying_triggers_and_changing_your_environment.html",
     "parent": "documents/addiction.html",
-    "order": 3
+    "order": 3,
+    "kind": "guide"
   },
   {
     "title": "Incentive sensitization",
@@ -684,7 +728,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/theories/incentive_sensitization.html",
     "parent": "documents/addiction.html",
-    "order": 14
+    "order": 14,
+    "kind": "theory"
   },
   {
     "title": "Information processing",
@@ -706,7 +751,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/psychology/theories/information_processing.html",
     "parent": "documents/psychology.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Integrated information theory",
@@ -728,13 +774,17 @@ window.knowledgeIndex = [
     ],
     "path": "documents/consciousness/theories/integrated_information_theory.html",
     "parent": "documents/consciousness.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Interference and reconstruction",
-    "description": "Competing memories can impair access, and present context can reshape what is reconstructed. A confident report can still contain errors.",
+    "description": "Why similar memories compete and why a vivid recollection can include details learned afterward.",
     "primary_topic": "Memory",
-    "theorists": [],
+    "theorists": [
+      "Elizabeth Loftus",
+      "John C. Palmer"
+    ],
     "related_concepts": [
       "Memory",
       "Retrieval and spacing",
@@ -750,7 +800,18 @@ window.knowledgeIndex = [
     ],
     "path": "documents/memory/theories/interference_and_reconstruction.html",
     "parent": "documents/memory.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory",
+    "aliases": [
+      "proactive interference",
+      "retroactive interference",
+      "misinformation effect",
+      "reconstructive memory"
+    ],
+    "connections": [
+      "documents/memory/theories/encoding_specificity.html",
+      "documents/research_methods/theories/measurement_validity.html"
+    ]
   },
   {
     "title": "Interpretive and mixed methods",
@@ -772,7 +833,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/research_methods/theories/interpretive_and_mixed_methods.html",
     "parent": "documents/research_methods.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Ionic model of excitability",
@@ -794,7 +856,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/neuroscience/theories/ionic_model_of_excitability.html",
     "parent": "documents/neuroscience.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Learning Science",
@@ -811,7 +874,8 @@ window.knowledgeIndex = [
       "feedback",
       "transfer"
     ],
-    "path": "documents/learning_science.html"
+    "path": "documents/learning_science.html",
+    "kind": "topic"
   },
   {
     "title": "Learning Science — Key Contributors",
@@ -835,7 +899,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/learning_science/key_contributors.html",
     "parent": "documents/learning_science.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Learning Science — Major Theories and Frameworks",
@@ -854,7 +919,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/learning_science/major_theories.html",
     "parent": "documents/learning_science.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Learning Science — Practical Approaches",
@@ -873,7 +939,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/learning_science/practical_approaches.html",
     "parent": "documents/learning_science.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Managing Cravings and Urges",
@@ -890,7 +957,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/managing_cravings_and_urges.html",
     "parent": "documents/addiction.html",
-    "order": 2
+    "order": 2,
+    "kind": "guide"
   },
   {
     "title": "Measurement validity",
@@ -912,7 +980,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/research_methods/theories/measurement_validity.html",
     "parent": "documents/research_methods.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Memory",
@@ -932,7 +1001,8 @@ window.knowledgeIndex = [
       "retrieval",
       "interference"
     ],
-    "path": "documents/memory.html"
+    "path": "documents/memory.html",
+    "kind": "topic"
   },
   {
     "title": "Memory — Key Contributors",
@@ -956,7 +1026,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/memory/key_contributors.html",
     "parent": "documents/memory.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Memory — Major Theories and Frameworks",
@@ -975,7 +1046,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/memory/major_theories.html",
     "parent": "documents/memory.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Memory — Practical Approaches",
@@ -994,7 +1066,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/memory/practical_approaches.html",
     "parent": "documents/memory.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Metacognition",
@@ -1012,7 +1085,8 @@ window.knowledgeIndex = [
       "confidence calibration",
       "judgments of learning"
     ],
-    "path": "documents/metacognition.html"
+    "path": "documents/metacognition.html",
+    "kind": "topic"
   },
   {
     "title": "Metacognition — Key Contributors",
@@ -1035,7 +1109,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/metacognition/key_contributors.html",
     "parent": "documents/metacognition.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Metacognition — Major Theories and Frameworks",
@@ -1053,7 +1128,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/metacognition/major_theories.html",
     "parent": "documents/metacognition.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Metacognition — Practical Approaches",
@@ -1071,7 +1147,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/metacognition/practical_approaches.html",
     "parent": "documents/metacognition.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Metacognitive knowledge",
@@ -1092,7 +1169,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/metacognition/theories/metacognitive_knowledge.html",
     "parent": "documents/metacognition.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Monitoring and control",
@@ -1113,7 +1191,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/metacognition/theories/monitoring_and_control.html",
     "parent": "documents/metacognition.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Motivation",
@@ -1133,7 +1212,8 @@ window.knowledgeIndex = [
       "self-determination theory",
       "goal pursuit"
     ],
-    "path": "documents/motivation.html"
+    "path": "documents/motivation.html",
+    "kind": "topic"
   },
   {
     "title": "Motivation — Key Contributors",
@@ -1159,7 +1239,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/motivation/key_contributors.html",
     "parent": "documents/motivation.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Motivation — Major Theories and Frameworks",
@@ -1178,7 +1259,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/motivation/major_theories.html",
     "parent": "documents/motivation.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Motivation — Practical Approaches",
@@ -1197,7 +1279,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/motivation/practical_approaches.html",
     "parent": "documents/motivation.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Nervous System",
@@ -1214,7 +1297,8 @@ window.knowledgeIndex = [
       "reflexes",
       "autonomic regulation"
     ],
-    "path": "documents/nervous_system.html"
+    "path": "documents/nervous_system.html",
+    "kind": "topic"
   },
   {
     "title": "Nervous System — Key Contributors",
@@ -1237,7 +1321,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/nervous_system/key_contributors.html",
     "parent": "documents/nervous_system.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Nervous System — Major Theories and Frameworks",
@@ -1256,7 +1341,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/nervous_system/major_theories.html",
     "parent": "documents/nervous_system.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Nervous System — Practical Approaches",
@@ -1275,7 +1361,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/nervous_system/practical_approaches.html",
     "parent": "documents/nervous_system.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Neuroscience",
@@ -1292,7 +1379,8 @@ window.knowledgeIndex = [
       "neural circuits",
       "cognition"
     ],
-    "path": "documents/neuroscience.html"
+    "path": "documents/neuroscience.html",
+    "kind": "topic"
   },
   {
     "title": "Neuroscience — Key Contributors",
@@ -1316,7 +1404,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/neuroscience/key_contributors.html",
     "parent": "documents/neuroscience.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Neuroscience — Major Theories and Frameworks",
@@ -1335,7 +1424,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/neuroscience/major_theories.html",
     "parent": "documents/neuroscience.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Neuroscience — Practical Approaches",
@@ -1354,7 +1444,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/neuroscience/practical_approaches.html",
     "parent": "documents/neuroscience.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Normative ethics",
@@ -1376,7 +1467,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/philosophy/theories/normative_ethics.html",
     "parent": "documents/philosophy.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Philosophy",
@@ -1393,7 +1485,8 @@ window.knowledgeIndex = [
       "ethics",
       "metaphysics"
     ],
-    "path": "documents/philosophy.html"
+    "path": "documents/philosophy.html",
+    "kind": "topic"
   },
   {
     "title": "Philosophy — Key Contributors",
@@ -1416,7 +1509,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/philosophy/key_contributors.html",
     "parent": "documents/philosophy.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Philosophy — Major Theories and Frameworks",
@@ -1435,7 +1529,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/philosophy/major_theories.html",
     "parent": "documents/philosophy.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Philosophy — Practical Approaches",
@@ -1454,7 +1549,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/philosophy/practical_approaches.html",
     "parent": "documents/philosophy.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Psychology",
@@ -1472,7 +1568,8 @@ window.knowledgeIndex = [
       "behavior",
       "psychological theory"
     ],
-    "path": "documents/psychology.html"
+    "path": "documents/psychology.html",
+    "kind": "topic"
   },
   {
     "title": "Psychology — Key Contributors",
@@ -1495,7 +1592,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/psychology/key_contributors.html",
     "parent": "documents/psychology.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Psychology — Major Theories and Frameworks",
@@ -1514,7 +1612,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/psychology/major_theories.html",
     "parent": "documents/psychology.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Psychology — Practical Approaches",
@@ -1533,7 +1632,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/psychology/practical_approaches.html",
     "parent": "documents/psychology.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Recognizing Patterns and Getting Started",
@@ -1550,7 +1650,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/patterns_and_getting_started.html",
     "parent": "documents/addiction.html",
-    "order": 1
+    "order": 1,
+    "kind": "guide"
   },
   {
     "title": "Reflex arc",
@@ -1572,7 +1673,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/nervous_system/theories/reflex_arc.html",
     "parent": "documents/nervous_system.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Regression and prediction",
@@ -1594,7 +1696,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/statistics/theories/regression_and_prediction.html",
     "parent": "documents/statistics.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Reinforcement and cue learning",
@@ -1616,7 +1719,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/theories/reinforcement_and_cue_learning.html",
     "parent": "documents/addiction.html",
-    "order": 13
+    "order": 13,
+    "kind": "theory"
   },
   {
     "title": "Research Methods",
@@ -1633,7 +1737,8 @@ window.knowledgeIndex = [
       "causal inference",
       "mixed methods"
     ],
-    "path": "documents/research_methods.html"
+    "path": "documents/research_methods.html",
+    "kind": "topic"
   },
   {
     "title": "Research Methods — Key Contributors",
@@ -1658,7 +1763,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/research_methods/key_contributors.html",
     "parent": "documents/research_methods.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Research Methods — Major Theories and Frameworks",
@@ -1677,7 +1783,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/research_methods/major_theories.html",
     "parent": "documents/research_methods.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Research Methods — Practical Approaches",
@@ -1696,7 +1803,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/research_methods/practical_approaches.html",
     "parent": "documents/research_methods.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Retrieval and spacing",
@@ -1718,7 +1826,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/learning_science/theories/retrieval_and_spacing.html",
     "parent": "documents/learning_science.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Self-determination theory",
@@ -1740,7 +1849,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/motivation/theories/self_determination_theory.html",
     "parent": "documents/motivation.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory"
   },
   {
     "title": "Social cognitive and developmental approaches",
@@ -1762,7 +1872,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/psychology/theories/social_cognitive_and_developmental_approaches.html",
     "parent": "documents/psychology.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Sociology",
@@ -1783,7 +1894,8 @@ window.knowledgeIndex = [
       "stratification",
       "social structure"
     ],
-    "path": "documents/sociology.html"
+    "path": "documents/sociology.html",
+    "kind": "topic"
   },
   {
     "title": "Sociology — Key Contributors",
@@ -1808,7 +1920,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/sociology/key_contributors.html",
     "parent": "documents/sociology.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Sociology — Major Theories and Frameworks",
@@ -1827,7 +1940,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/sociology/major_theories.html",
     "parent": "documents/sociology.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Sociology — Practical Approaches",
@@ -1846,7 +1960,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/sociology/practical_approaches.html",
     "parent": "documents/sociology.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Statistics",
@@ -1862,7 +1977,8 @@ window.knowledgeIndex = [
       "regression",
       "p-values"
     ],
-    "path": "documents/statistics.html"
+    "path": "documents/statistics.html",
+    "kind": "topic"
   },
   {
     "title": "Statistics — Key Contributors",
@@ -1886,7 +2002,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/statistics/key_contributors.html",
     "parent": "documents/statistics.html",
-    "order": 2
+    "order": 2,
+    "kind": "contributors"
   },
   {
     "title": "Statistics — Major Theories and Frameworks",
@@ -1905,7 +2022,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/statistics/major_theories.html",
     "parent": "documents/statistics.html",
-    "order": 1
+    "order": 1,
+    "kind": "comparison"
   },
   {
     "title": "Statistics — Practical Approaches",
@@ -1924,7 +2042,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/statistics/practical_approaches.html",
     "parent": "documents/statistics.html",
-    "order": 3
+    "order": 3,
+    "kind": "practice"
   },
   {
     "title": "Supporting Someone With an Addiction",
@@ -1941,7 +2060,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/supporting_someone_with_an_addiction.html",
     "parent": "documents/addiction.html",
-    "order": 9
+    "order": 9,
+    "kind": "guide"
   },
   {
     "title": "Symbolic interactionism",
@@ -1963,7 +2083,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/sociology/theories/symbolic_interactionism.html",
     "parent": "documents/sociology.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Theories of justification",
@@ -1985,7 +2106,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/philosophy/theories/theories_of_justification.html",
     "parent": "documents/philosophy.html",
-    "order": 5
+    "order": 5,
+    "kind": "theory"
   },
   {
     "title": "Transfer and prior knowledge",
@@ -2007,7 +2129,8 @@ window.knowledgeIndex = [
     ],
     "path": "documents/learning_science/theories/transfer_and_prior_knowledge.html",
     "parent": "documents/learning_science.html",
-    "order": 6
+    "order": 6,
+    "kind": "theory"
   },
   {
     "title": "Withdrawal Safety and Harm Reduction",
@@ -2025,13 +2148,17 @@ window.knowledgeIndex = [
     ],
     "path": "documents/addiction/withdrawal_safety_and_harm_reduction.html",
     "parent": "documents/addiction.html",
-    "order": 5
+    "order": 5,
+    "kind": "guide"
   },
   {
     "title": "Working-memory model",
-    "description": "A limited set of processes maintains and manipulates information during tasks. Verbal and visuospatial demands can interfere differently.",
+    "description": "Why holding instructions in mind gets harder when another task needs the same mental resources.",
     "primary_topic": "Memory",
-    "theorists": [],
+    "theorists": [
+      "Alan Baddeley",
+      "Graham Hitch"
+    ],
     "related_concepts": [
       "Memory",
       "Retrieval and spacing",
@@ -2047,6 +2174,16 @@ window.knowledgeIndex = [
     ],
     "path": "documents/memory/theories/working_memory_model.html",
     "parent": "documents/memory.html",
-    "order": 4
+    "order": 4,
+    "kind": "theory",
+    "aliases": [
+      "working memory",
+      "Baddeley and Hitch model",
+      "phonological loop"
+    ],
+    "connections": [
+      "documents/memory/theories/encoding_specificity.html",
+      "documents/learning_science/theories/cognitive_load_theory.html"
+    ]
   }
 ];

@@ -135,6 +135,8 @@
     .topic-intro p { margin: .25rem 0; }
     .topic-intro strong { color: var(--text); }
     .topic-practice { border-inline-start: 2px solid var(--accent); padding-inline-start: .6rem; }
+    .entry-context { color: var(--muted); margin: .15rem 0 0; font-size: .86rem; line-height: 1.4; }
+    .entry-type { font-weight: 650; }
     .topic-links { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
     .guide-children { margin-left: .75rem; padding-left: .65rem; border-left: 1px solid var(--line); }
     .guide-children .entry { padding-block: .3rem; }
@@ -464,8 +466,10 @@
           const primary_topic = normalizeText(entry.primary_topic);
           const theorists = normalizeTerms(entry.theorists);
           const related_concepts = normalizeTerms(entry.related_concepts);
-          const keywords = [primary_topic, ...theorists, ...related_concepts].filter(Boolean);
-          return { id, title, path, tags, keywords, primary_topic, theorists, related_concepts, parent: entry.parent ?? null, order: entry.order ?? 0, description: normalizeText(entry.description) };
+          const aliases = normalizeTerms(entry.aliases);
+          const kind = entry.kind ?? (entry.parent ? 'guide' : 'topic');
+          const keywords = [primary_topic, ...theorists, ...related_concepts, ...aliases].filter(Boolean);
+          return { id, title, path, tags, keywords, primary_topic, theorists, related_concepts, aliases, kind, parent: entry.parent ?? null, order: entry.order ?? 0, description: normalizeText(entry.description) };
         });
         const byPath = new Map(documents.map(doc => [doc.path, doc]));
         for (const doc of documents) {
@@ -577,11 +581,24 @@
         });
         return button;
       }
-      function createEntry(doc, href = doc.path, label = doc.title) {
+      const kindLabels = { topic: 'Topic', theory: 'Theory', comparison: 'Comparison', contributors: 'Contributors', practice: 'Practical guide', guide: 'Guide' };
+      function createEntry(doc, href = doc.path, label = doc.title, context = false) {
         const article = document.createElement('article'); article.className = 'entry';
         const main = document.createElement('div'); main.className = 'entry-main';
         const link = document.createElement('a'); link.className = 'document-link'; link.href = href; link.textContent = label;
         main.append(link);
+        if (context) {
+          const detail = document.createElement('p');
+          detail.className = 'entry-context';
+          if (context === 'search') {
+            const type = document.createElement('span');
+            type.className = 'entry-type';
+            type.textContent = (kindLabels[doc.kind] ?? 'Guide') + (doc.parent ? ' · ' + doc.primary_topic : '') + ' — ';
+            detail.append(type);
+          }
+          detail.append(doc.description);
+          main.append(detail);
+        }
         article.append(main, favoriteButton(doc)); return article;
       }
       function groupDocuments(matches) {
@@ -656,19 +673,20 @@
           section.append(heading, ...entries);
           ui.directory.append(section);
         };
-        const theoryIndex = guides.find(guide => guide.path.endsWith('/major_theories.html'));
-        const theories = guides.filter(guide => guide.path.includes('/theories/'));
-        const foundation = ['key_contributors.html', 'practical_approaches.html']
-          .map(name => guides.find(guide => guide.path.endsWith('/' + name))).filter(Boolean);
+        const theoryIndex = guides.find(guide => guide.kind === 'comparison');
+        const theories = guides.filter(guide => guide.kind === 'theory');
+        const foundation = ['contributors', 'practice'].map(kind => guides.find(guide => guide.kind === kind)).filter(Boolean);
+        const preview = topicRoute === 'memory';
+        if (preview && theories.length) sectionFor('Start with a Question', theories.map(guide => createEntry(guide, guide.path, guide.description, false)));
         const more = guides.filter(guide => guide !== theoryIndex && !theories.includes(guide) && !foundation.includes(guide));
 
         sectionFor('Start Here', [
           createEntry(topic, topic.path, 'Read the Overview'),
-          ...foundation.map(guide => createEntry(guide, guide.path, labelFor(guide)))
+          ...foundation.map(guide => createEntry(guide, guide.path, labelFor(guide), preview))
         ]);
         sectionFor('Major Theories and Frameworks', [
           ...(theoryIndex ? [createEntry(theoryIndex, theoryIndex.path, 'Compare the Theories')] : []),
-          ...theories.map(guide => createEntry(guide))
+          ...(preview ? [] : theories.map(guide => createEntry(guide)))
         ]);
         sectionFor('Practical Guides', more.map(guide => createEntry(guide)));
         if (orientation?.related.length) {
@@ -714,6 +732,23 @@
         }
         ui.summary.textContent = descriptors.length ? `Showing ${visible.length} result${visible.length === 1 ? '' : 's'} — ${descriptors.join('; ')}.` : '';
       }
+      function renderSearch(matches) {
+        if (!matches.length) { renderDirectory([], true); return; }
+        const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        const query = normalize(state.search);
+        const rank = entry => {
+          const title = normalize(entry.title);
+          if (title === query) return 0;
+          if (entry.aliases.some(alias => normalize(alias) === query)) return 1;
+          if (title.startsWith(query)) return 2;
+          if (entry.theorists.some(person => normalize(person).includes(query))) return 3;
+          return 4;
+        };
+        const results = [...matches].sort((a, b) => rank(a) - rank(b));
+        ui.directory.replaceChildren(...results.map(entry =>
+          createEntry(entry, entry.parent ? entry.path : topicURL(entry), entry.title, 'search')));
+        ui.directory.setAttribute('aria-busy', 'false');
+      }
       function render() {
         if (topicRoute !== null) { renderTopic(); return; }
         const matches = visibleDocuments();
@@ -727,7 +762,10 @@
         ui.favoritesView.setAttribute('aria-pressed', String(state.favoritesOnly));
         ui.orMode.setAttribute('aria-pressed', String(state.matchMode === 'or'));
         ui.andMode.setAttribute('aria-pressed', String(state.matchMode === 'and'));
-        renderTags(); renderAZ(visible.map(group => group.doc)); updateSummary(matches); renderDirectory(visible, filtering);
+        renderTags(); updateSummary(matches);
+        ui.azNav.hidden = Boolean(state.search);
+        if (state.search) renderSearch(matches);
+        else { renderAZ(visible.map(group => group.doc)); renderDirectory(visible, filtering); }
         ui.updated.textContent = state.generatedAt ? `Index generated: ${formatDate(state.generatedAt)}` : '';
       }
       function formatDate(value) { const date = new Date(value); return Number.isNaN(date.valueOf()) ? value : date.toLocaleString(); }

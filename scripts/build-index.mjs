@@ -9,6 +9,8 @@ const topics = new Set([
   'Psychology', 'Memory', 'Sociology', 'Research Methods', 'Statistics',
   'Philosophy', 'Consciousness', 'Motivation', 'Addiction',
 ]);
+const entryKinds = new Set(['topic', 'theory', 'comparison', 'contributors', 'practice', 'guide']);
+const documentHTML = new Map();
 const listFields = ['theorists', 'related_concepts', 'tags'];
 const metadataPattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
 const collator = new Intl.Collator('en', { sensitivity: 'base' });
@@ -29,6 +31,7 @@ const nonempty = (value) => typeof value === 'string' && value.length > 0 && val
 async function readEntry(file) {
   const location = relative(documents, file).split(sep).map(encodeURIComponent).join('/');
   const html = await readFile(file, 'utf8');
+  documentHTML.set('documents/' + location, html);
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] ?? '';
   const blocks = [...head.matchAll(metadataPattern)].filter(([, attrs]) =>
     /\sid\s*=\s*(["'])knowledge-index-metadata\1/i.test(attrs) &&
@@ -48,7 +51,7 @@ async function readEntry(file) {
       }
       lists[field] = values;
     }
-    const { parent, order } = rest;
+    const { parent, order, aliases, connections } = rest;
     const entry = { title, description, primary_topic, ...lists, path: 'documents/' + location };
     if (parent !== undefined || order !== undefined) {
       if (typeof parent !== 'string' || !Number.isSafeInteger(order) || order < 1) {
@@ -56,6 +59,19 @@ async function readEntry(file) {
       }
       entry.parent = parent;
       entry.order = order;
+    }
+    const inferredKind = !parent ? 'topic' : location.includes('/theories/') ? 'theory'
+      : location.endsWith('/major_theories.html') ? 'comparison'
+      : location.endsWith('/key_contributors.html') ? 'contributors'
+      : location.endsWith('/practical_approaches.html') ? 'practice' : 'guide';
+    entry.kind = rest.kind ?? inferredKind;
+    if (!entryKinds.has(entry.kind) || (entry.kind === 'topic') !== !parent) throw new Error('Invalid entry kind for this parent.');
+    for (const [key, values] of Object.entries({ aliases, connections })) {
+      if (values === undefined) continue;
+      if (!Array.isArray(values) || !values.every(nonempty) || new Set(values).size !== values.length) {
+        throw new Error('Invalid ' + key + ' list.');
+      }
+      entry[key] = values;
     }
     return entry;
   } catch (error) {
@@ -66,6 +82,24 @@ async function readEntry(file) {
 const entries = await Promise.all((await collect(documents)).sort().map(readEntry));
 const byPath = new Map(entries.map(entry => [entry.path, entry]));
 const orders = new Map();
+const topicKeys = new Set(entries.filter(e => !e.parent).map(e => e.path.slice('documents/'.length, -'.html'.length)));
+const pageIds = new Map(entries.map(e => [e.path, new Set([...documentHTML.get(e.path).matchAll(/\sid=["']([^"']+)["']/g)].map(m => m[1]))]));
+for (const entry of entries) {
+  for (const connection of entry.connections ?? []) {
+    if (connection === entry.path || !byPath.has(connection)) throw new Error(entry.path + ' has an invalid connection to ' + connection);
+  }
+  const origin = 'https://knowledge-index.invalid';
+  for (const [, href] of documentHTML.get(entry.path).matchAll(/\bhref=["']([^"']+)["']/g)) {
+    if (!href || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) continue;
+    const target = new URL(href.replaceAll('&amp;', '&'), origin + '/' + entry.path);
+    const targetPath = target.pathname.slice(1);
+    if (targetPath === 'index.html') {
+      const topic = target.searchParams.get('topic');
+      if (topic === null || topicKeys.has(topic)) continue;
+    } else if (byPath.has(targetPath) && (!target.hash || pageIds.get(targetPath).has(decodeURIComponent(target.hash.slice(1))))) continue;
+    throw new Error(entry.path + ' has a broken internal link: ' + href);
+  }
+}
 for (const entry of entries) {
   if (!entry.parent) continue;
   const parent = byPath.get(entry.parent);
