@@ -402,7 +402,7 @@ a:hover {
   background: #fff;
 }
 
-.card > summary {
+.card summary {
   cursor: pointer;
   list-style: none;
   padding: .65rem .8rem;
@@ -415,17 +415,17 @@ a:hover {
   color: #163d54;
 }
 
-.card > summary::-webkit-details-marker {
+.card summary::-webkit-details-marker {
   display: none;
 }
 
-.card > summary:after {
+.card summary:after {
   content: '+';
   font-size: 1.3rem;
   color: var(--blue);
 }
 
-.card[open] > summary:after {
+.card[open] summary:after {
   content: '–';
 }
 
@@ -667,35 +667,14 @@ a:hover {
   .section h4 { margin: .45rem 0 .2rem; }
   .card { margin: .3rem 0; }
   .section > .card { margin: 0; }
-  .card > summary { padding: .3rem .55rem; min-height: 2.25rem; line-height: 1.3; }
+  .card summary { padding: .3rem .55rem; min-height: 2.25rem; line-height: 1.3; }
   .card-body { padding: .35rem .55rem; }
   .card-body > :first-child, .callout > :first-child { margin-top: 0; }
   .card-body > :last-child, .callout > :last-child { margin-bottom: 0; }
   .callout, .definition, .figure, .stat { padding: .4rem .55rem; margin-block: .45rem; }
   .table-wrap { margin-block: .45rem; }
   .matrix th, .matrix td { padding: .35rem .5rem; }
-  .card > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-}
-
-/* Use the section title itself as the disclosure control. */
-.section > .section-disclosure {
-  border: 0;
-  border-radius: 0;
-  margin: 0;
-  overflow: visible;
-}
-.section-disclosure > summary {
-  background: transparent;
-  padding: .15rem 0;
-  min-height: 2.25rem;
-}
-.section-disclosure > summary > h2 {
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-.section-disclosure > .card-body {
-  padding: .4rem 0 .15rem;
+  .card summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 }
 
 @media print {
@@ -732,7 +711,7 @@ a:hover {
   .card {
     break-inside: avoid;
   }
-  .card > summary {
+  .card summary {
     background: #fff;
   }
   .card:not([open]) .card-body {
@@ -807,8 +786,9 @@ a:hover {
 </nav>
 <div class="content">
 <section class="section" id="executive-summary">
-<details class="card section-disclosure">
-<summary><h2><span class="num">1</span>Executive Summary</h2></summary>
+<h2><span class="num">1</span>Executive Summary</h2>
+<details class="card">
+<summary>Read the overview</summary>
 <div class="card-body">
 <div class="callout"><p>Consciousness can refer to being awake, having an experience, or being able to use and report what you experience. These questions overlap and can come apart. Scientists compare behavior and brain activity under controlled conditions, while philosophical debates ask how such evidence relates to the subjective character of experience.</p></div>
 </div>
@@ -816,8 +796,9 @@ a:hover {
 </section>
 
 <section class="section" id="core-idea">
-<details class="card section-disclosure">
-<summary><h2><span class="num">2</span>The Core Idea</h2></summary>
+<h2><span class="num">2</span>The Core Idea</h2>
+<details class="card">
+<summary>Start with an example</summary>
 <div class="card-body">
 <p>The redness of a stop sign can refer to a physical stimulus, the ability to recognize the sign, or what seeing red feels like. A button press provides evidence about recognition and report. An explanation of experience must specify how the evidence bears on the aspect of consciousness under study. [1]</p>
 </div>
@@ -825,8 +806,9 @@ a:hover {
 </section>
 
 <section class="section" id="progressive-levels">
-<details class="card section-disclosure">
-<summary><h2><span class="num">3</span>Progressive Levels of Understanding</h2></summary>
+<h2><span class="num">3</span>Progressive Levels of Understanding</h2>
+<details class="card">
+<summary>Explore the five levels</summary>
 <div class="card-body">
 <details class="card">
 <summary>Level 1 · Beginner</summary>
@@ -863,8 +845,9 @@ a:hover {
 </section>
 
 <section class="section" id="visual-learning-aids">
-<details class="card section-disclosure">
-<summary><h2><span class="num">4</span>Visual Learning Aid</h2></summary>
+<h2><span class="num">4</span>Visual Learning Aid</h2>
+<details class="card">
+<summary>Compare the parts side by side</summary>
 <div class="card-body">
 <figure class="figure">
 <h3>Consciousness at a glance</h3>
@@ -884,8 +867,9 @@ a:hover {
 </section>
 
 <section class="section" id="worked-examples">
-<details class="card section-disclosure">
-<summary><h2><span class="num">5</span>Worked Examples</h2></summary>
+<h2><span class="num">5</span>Worked Examples</h2>
+<details class="card">
+<summary>Walk through two scenarios</summary>
 <div class="card-body">
 <details class="card">
 <summary>A fleeting image</summary>
@@ -906,8 +890,9 @@ a:hover {
 </section>
 
 <section class="section" id="related-concepts">
-<details class="card section-disclosure">
-<summary><h2><span class="num">6</span>Related Concepts and Connections</h2></summary>
+<h2><span class="num">6</span>Related Concepts and Connections</h2>
+<details class="card">
+<summary>Explore connected topics</summary>
 <div class="card-body">
 <ul>
 <li><a href="neuroscience.html">Neuroscience</a> · Prerequisite. Circuit measurements provide evidence about mechanisms associated with conscious perception.</li>
@@ -918,8 +903,9 @@ a:hover {
 </section>
 
 <section class="section" id="knowledge-check">
-<details class="card section-disclosure">
-<summary><h2><span class="num">7</span>Knowledge Check</h2></summary>
+<h2><span class="num">7</span>Knowledge Check</h2>
+<details class="card">
+<summary>Try the questions</summary>
 <div class="card-body">
 <ol>
 <li>What is conscious content?</li>
@@ -943,8 +929,9 @@ a:hover {
 </section>
 
 <section class="section" id="final-summary">
-<details class="card section-disclosure">
-<summary><h2><span class="num">8</span>Final Summary</h2></summary>
+<h2><span class="num">8</span>Final Summary</h2>
+<details class="card">
+<summary>Review the takeaway and sources</summary>
 <div class="card-body">
 <div class="callout"><p>State which aspect of consciousness your evidence measures before drawing conclusions about experience.</p></div>
 <h3>Next learning step</h3>
