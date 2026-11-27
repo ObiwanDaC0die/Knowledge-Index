@@ -399,7 +399,7 @@
         const summary = document.createElement('summary');
         const count = group.children.length;
         summary.textContent = count + (count === 1 ? ' guide' : ' guides');
-        summary.setAttribute('aria-label', group.doc.title + ' practical guides (' + count + ')');
+        summary.setAttribute('aria-label', group.doc.title + ' guides (' + count + ')');
         const list = document.createElement('div');
         list.className = 'guide-children';
         for (const child of group.children) list.append(createEntry(child));
