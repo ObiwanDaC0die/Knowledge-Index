@@ -129,8 +129,8 @@
       .letter { min-width: 1.82rem; }
       .entry { gap: .4rem; }
     }
-    .guide-group { margin: .1rem 0 .4rem; }
-    .guide-group > summary { width: fit-content; cursor: pointer; color: var(--accent); padding: .35rem 0; }
+    #back-to-index { display: inline-block; margin-bottom: .45rem; }
+    #back-to-index[hidden] { display: none; }
     .guide-children { margin-left: .75rem; padding-left: .65rem; border-left: 1px solid var(--line); }
     .guide-children .entry { padding-block: .3rem; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -140,11 +140,12 @@
   <a class="skip-link" href="#directory">Skip to directory</a>
   <main class="page">
     <header class="masthead">
-      <h1>Knowledge Index</h1>
+      <a id="back-to-index" href="./index.html" hidden>← All topics</a>
+      <h1 id="page-heading">Knowledge Index</h1>
       <div class="count" id="document-count" aria-live="polite">Loading library…</div>
     </header>
 
-    <div class="controls">
+    <div class="controls" id="directory-controls">
       <div class="search-wrap">
         <label class="sr-only" for="search-input">Search library documents</label>
         <input id="search-input" type="search" autocomplete="off" placeholder="Search topics, tags, keywords…" aria-describedby="search-help">
@@ -203,7 +204,9 @@
         azNav: document.getElementById('az-nav'), status: document.getElementById('library-status'),
         summary: document.getElementById('active-summary'), directory: document.getElementById('directory'), updated: document.getElementById('updated-at')
       };
-      const expandedGroups = new Set();
+      const topicRoute = new URLSearchParams(location.search).get('topic');
+      const topicKey = doc => doc.path.slice('documents/'.length, -'.html'.length);
+      const topicURL = doc => '?topic=' + encodeURIComponent(topicKey(doc));
       const state = {
         documents: [], favorites: loadFavorites(), search: '', selectedTags: new Set(), favoritesOnly: false,
         matchMode: 'or', generatedAt: '', fingerprint: '', loaded: false
@@ -360,14 +363,14 @@
           isFavorite ? state.favorites.delete(doc.id) : state.favorites.add(doc.id);
           saveFavorites(); render();
           const replacement = [...ui.directory.querySelectorAll('.favorite-button')].find(item => item.dataset.documentId === doc.id);
-          (replacement ?? ui.favoritesView).focus();
+          (replacement ?? (topicRoute === null ? ui.favoritesView : document.getElementById('back-to-index'))).focus();
         });
         return button;
       }
-      function createEntry(doc) {
+      function createEntry(doc, href = doc.path, label = doc.title) {
         const article = document.createElement('article'); article.className = 'entry';
         const main = document.createElement('div'); main.className = 'entry-main';
-        const link = document.createElement('a'); link.className = 'document-link'; link.href = doc.path; link.textContent = doc.title;
+        const link = document.createElement('a'); link.className = 'document-link'; link.href = href; link.textContent = label;
         main.append(link);
         article.append(main, favoriteButton(doc)); return article;
       }
@@ -386,26 +389,57 @@
       }
       function createGroup(group, filtering) {
         const wrapper = document.createElement('div');
-        wrapper.append(createEntry(group.doc));
-        if (!group.children.length) return wrapper;
-        const details = document.createElement('details');
-        details.className = 'guide-group';
-        details.open = filtering || expandedGroups.has(group.doc.path);
-        details.addEventListener('toggle', () => {
-          if (filtering) return;
-          if (details.open) expandedGroups.add(group.doc.path);
-          else expandedGroups.delete(group.doc.path);
-        });
-        const summary = document.createElement('summary');
-        const count = group.children.length;
-        summary.textContent = count + (count === 1 ? ' guide' : ' guides');
-        summary.setAttribute('aria-label', group.doc.title + ' guides (' + count + ')');
-        const list = document.createElement('div');
-        list.className = 'guide-children';
-        for (const child of group.children) list.append(createEntry(child));
-        details.append(summary, list);
-        wrapper.append(details);
+        wrapper.append(createEntry(group.doc, topicURL(group.doc)));
+        if (filtering && group.children.length) {
+          const list = document.createElement('div');
+          list.className = 'guide-children';
+          for (const child of group.children) list.append(createEntry(child));
+          wrapper.append(list);
+        }
         return wrapper;
+      }
+      function renderTopic() {
+        const heading = document.getElementById('page-heading');
+        document.getElementById('back-to-index').hidden = false;
+        document.getElementById('directory-controls').hidden = true;
+        ui.azNav.hidden = true;
+        ui.directory.replaceChildren();
+        ui.directory.setAttribute('aria-busy', String(!state.loaded));
+        if (!state.loaded) return;
+
+        const topic = state.documents.find(doc => doc.parent === null && topicKey(doc) === topicRoute);
+        if (!topic) {
+          heading.textContent = 'Topic not found';
+          ui.count.textContent = '';
+          return;
+        }
+
+        heading.textContent = topic.title;
+        document.title = topic.title + ' · Knowledge Index';
+        const guides = state.documents.filter(doc => doc.parent === topic.path)
+          .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+        ui.count.textContent = guides.length + (guides.length === 1 ? ' subtopic' : ' subtopics');
+        const overview = document.createElement('section');
+        overview.className = 'section';
+        const overviewHeading = document.createElement('h2');
+        overviewHeading.className = 'section-heading';
+        overviewHeading.textContent = 'General Knowledge';
+        overview.append(overviewHeading, createEntry(topic, topic.path, topic.title + ' Overview'));
+        ui.directory.append(overview);
+
+        if (!guides.length) return;
+        const subtopics = document.createElement('section');
+        subtopics.className = 'section';
+        const subtopicsHeading = document.createElement('h2');
+        subtopicsHeading.className = 'section-heading';
+        subtopicsHeading.textContent = 'Subtopics';
+        subtopics.append(subtopicsHeading);
+        const prefix = topic.title + ' — ';
+        for (const guide of guides) {
+          const label = guide.title.startsWith(prefix) ? guide.title.slice(prefix.length) : guide.title;
+          subtopics.append(createEntry(guide, guide.path, label));
+        }
+        ui.directory.append(subtopics);
       }
       function renderDirectory(visible, filtering) {
         ui.directory.replaceChildren(); ui.directory.setAttribute('aria-busy', 'false');
@@ -438,6 +472,7 @@
         ui.summary.textContent = descriptors.length ? `Showing ${visible.length} result${visible.length === 1 ? '' : 's'} — ${descriptors.join('; ')}.` : '';
       }
       function render() {
+        if (topicRoute !== null) { renderTopic(); return; }
         const matches = visibleDocuments();
         const visible = groupDocuments(matches);
         const filtering = Boolean(state.search || state.favoritesOnly || state.selectedTags.size || facets.some(([select]) => select.value));
