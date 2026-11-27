@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nervous System</title>
+<meta name="description" content="Trace sensory, motor, and autonomic pathways and see how they coordinate movement and internal regulation.">
+<script type="application/json" id="knowledge-index-metadata">
+{
+  "title": "Nervous System",
+  "description": "Trace sensory, motor, and autonomic pathways and see how they coordinate movement and internal regulation.",
+  "primary_topic": "Nervous System",
+  "theorists": [],
+  "related_concepts": [
+    "Neuroscience",
+    "Psychology"
+  ],
+  "tags": [
+    "neuroanatomy",
+    "sensory pathways",
+    "reflexes",
+    "autonomic regulation"
+  ]
+}
+</script>
+<style>
+:root {
+  --ink: #17212b;
+  --muted: #586875;
+  --paper: #f6f8fa;
+  --panel: #ffffff;
+  --line: #d8e0e6;
+  --blue: #145a78;
+  --blue2: #0d7c86;
+  --teal: #188d88;
+  --gold: #b57922;
+  --red: #a83f46;
+  --purple: #625b9c;
+  --pale: #eaf3f6;
+  --pale2: #eef7f5;
+  --pale3: #fbf4e7;
+  --radius: 12px;
+  --shadow: 0 4px 18px rgba(20, 39, 52, .08);
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --space-1: .35rem;
+  --space-2: .65rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.25rem;
+  --max: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.58 var(--sans);
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--blue2);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: .6rem;
+  background: #fff;
+  border: 2px solid var(--blue);
+}
+
+.site {
+  max-width: var(--max);
+  margin: auto;
+  padding: 0 var(--space-4);
+}
+
+.header {
+  background: linear-gradient(123deg, #123d59 0%, #145a78 52%, #0f776f 100%);
+  color: white;
+  padding: var(--space-6) 0 var(--space-5);
+  border-bottom: 6px solid var(--gold);
+}
+
+.eyebrow, .meta-label {
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  font-weight: 800;
+}
+
+.eyebrow {
+  color: #cce7eb;
+  margin: 0 0 .5rem;
+}
+
+.header h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  margin: 0;
+  max-width: 950px;
+  letter-spacing: -.02em;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  max-width: 840px;
+  margin: 1rem 0 1.35rem;
+  color: #e2f2f4;
+}
+
+.metadata {
+  display: flex;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255, 255, 255, .25);
+  padding-top: 1rem;
+  font-size: .88rem;
+}
+
+.metadata strong {
+  display: block;
+  color: #b9e1e3;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  background: #102f43;
+  color: #fff;
+  padding: .55rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .16);
+}
+
+.toolbar .site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.toolbar a {
+  color: #e8f5f5;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.toolbar a:hover {
+  text-decoration: underline;
+}
+
+.btn {
+  cursor: pointer;
+  border: 1px solid #bfe3e2;
+  background: #fff;
+  color: #123d59;
+  border-radius: 7px;
+  padding: .42rem .68rem;
+  font: 700 .83rem var(--sans);
+}
+
+.btn:hover {
+  background: #dff2f1;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: var(--space-5) auto;
+}
+
+.toc {
+  position: sticky;
+  top: 3.6rem;
+  align-self: start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.toc h2 {
+  font-size: .84rem;
+  margin: 0 0 .55rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.toc li {
+  margin: .34rem 0;
+}
+
+.toc a {
+  font-size: .84rem;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.content {
+  min-width: 0;
+}
+
+.section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1.2rem, 3vw, 2.25rem);
+  margin-bottom: var(--space-4);
+  scroll-margin-top: 4.2rem;
+}
+
+.section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  margin: 0 0 1rem;
+  padding-bottom: .7rem;
+  border-bottom: 2px solid var(--pale);
+  line-height: 1.15;
+}
+
+.section h3 {
+  font-size: 1.1rem;
+  margin: 1.55rem 0 .6rem;
+  color: #173f57;
+}
+
+.section h4 {
+  font-size: .98rem;
+  margin: 1.1rem 0 .3rem;
+}
+
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font: 800 .83rem var(--sans);
+  vertical-align: middle;
+  margin-right: .5rem;
+}
+
+.lead {
+  font-size: 1.08rem;
+}
+
+.callout {
+  border-left: 5px solid var(--blue2);
+  padding: 1rem 1.1rem;
+  background: var(--pale);
+  border-radius: 0 8px 8px 0;
+  margin: 1rem 0;
+}
+
+.callout.warn {
+  border-color: var(--gold);
+  background: var(--pale3);
+}
+
+.callout strong {
+  color: #133d55;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.stat .n {
+  font: 800 1.75rem/1 var(--serif);
+  color: var(--blue);
+}
+
+.stat .k {
+  font-size: .78rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin-top: .4rem;
+}
+
+.tag, .ev {
+  display: inline-block;
+  border-radius: 999px;
+  padding: .18rem .55rem;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.tag {
+  background: #dceff3;
+  color: #145a78;
+}
+
+.tag.green {
+  background: #ddf0e9;
+  color: #176353;
+}
+
+.tag.gold {
+  background: #f6e8cb;
+  color: #795312;
+}
+
+.tag.red {
+  background: #f5dee0;
+  color: #8a303a;
+}
+
+.ev.high {
+  background: #dcefe8;
+  color: #14604e;
+}
+
+.ev.med {
+  background: #f8ecd4;
+  color: #795312;
+}
+
+.ev.low {
+  background: #f5e0e1;
+  color: #8b333a;
+}
+
+.definition {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfd;
+  padding: .85rem 1rem;
+  margin: .65rem 0;
+}
+
+.definition strong {
+  color: var(--blue);
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1rem 0;
+  background: #fff;
+}
+
+.card summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem 1.1rem;
+  background: #f8fbfc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 800;
+  color: #163d54;
+}
+
+.card summary::-webkit-details-marker {
+  display: none;
+}
+
+.card summary:after {
+  content: '+';
+  font-size: 1.3rem;
+  color: var(--blue);
+}
+
+.card[open] summary:after {
+  content: '–';
+}
+
+.card-body {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.theory-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .3rem 0 .8rem;
+}
+
+.theory-grid {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: .4rem 1rem;
+  margin: 0;
+}
+
+.theory-grid dt {
+  font-weight: 800;
+  color: #31556b;
+}
+
+.theory-grid dd {
+  margin: 0;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 1rem 0;
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .87rem;
+  min-width: 760px;
+}
+
+.matrix th, .matrix td {
+  padding: .7rem .75rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.matrix th {
+  background: #eaf3f6;
+  color: #183e54;
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.matrix tr:last-child td {
+  border-bottom: 0;
+}
+
+.matrix tbody tr:nth-child(even) {
+  background: #fbfcfd;
+}
+
+.figure {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #fff;
+  overflow: auto;
+}
+
+.figure h3 {
+  margin: .1rem 0 .55rem;
+}
+
+.figure figcaption {
+  font-size: .8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  margin-top: .75rem;
+  padding-top: .65rem;
+}
+
+.svgwide {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  height: auto;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  font-size: .8rem;
+  color: var(--muted);
+  margin: .3rem 0;
+}
+
+.legend i {
+  width: .75rem;
+  height: .75rem;
+  border-radius: 2px;
+  display: inline-block;
+  vertical-align: -.08rem;
+  margin-right: .25rem;
+}
+
+.evidence-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: .7rem 0;
+}
+
+.evidence-row:last-child {
+  border: 0;
+}
+
+.small {
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.footnote {
+  font-size: .79rem;
+  color: var(--muted);
+}
+
+.refs {
+  padding-left: 1.2rem;
+}
+
+.refs li {
+  margin: .8rem 0;
+}
+
+.recommend {
+  counter-reset: recommend;
+}
+
+.recommend li {
+  list-style: none;
+  position: relative;
+  padding: .85rem 1rem .85rem 3.1rem;
+  background: #f8fbfc;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: .65rem 0;
+}
+
+.recommend li:before {
+  counter-increment: recommend;
+  content: counter(recommend);
+  position: absolute;
+  left: .8rem;
+  top: .78rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 50%;
+  font: 800 .76rem var(--sans);
+}
+
+.print-note {
+  display: none;
+}
+
+@media(max-width:900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .toc {
+    position: relative;
+    top: auto;
+  }
+  .toc ol {
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .grid.three {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:620px) {
+  .site {
+    padding: 0 1rem;
+  }
+  .header {
+    padding: 2.5rem 0 2rem;
+  }
+  .layout {
+    margin: 1.25rem auto;
+  }
+  .section {
+    padding: 1.15rem;
+  }
+  .grid, .grid.three {
+    grid-template-columns: 1fr;
+  }
+  .toc ol {
+    columns: 1;
+  }
+  .metadata {
+    gap: .8rem 1.2rem;
+  }
+  .evidence-row {
+    grid-template-columns: 1fr;
+  }
+  .toolbar .site {
+    padding: 0 1rem;
+  }
+  .toolbar a {
+    display: none;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+  .header {
+    padding: 1.5rem 0;
+    background: #fff !important;
+    color: #000;
+    border-bottom: 3px solid #000;
+  }
+  .header .eyebrow, .header .subtitle, .metadata strong {
+    color: #222;
+  }
+  .toolbar, .toc, .btn {
+    display: none;
+  }
+  .layout {
+    display: block;
+    margin: 0;
+  }
+  .section {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    margin: 0 0 1rem;
+    break-inside: avoid;
+  }
+  .section h2 {
+    break-after: avoid;
+  }
+  .card {
+    break-inside: avoid;
+  }
+  .card summary {
+    background: #fff;
+  }
+  .card:not([open]) .card-body {
+    display: block;
+  }
+  .figure {
+    break-inside: avoid;
+  }
+  .print-note {
+    display: block;
+  }
+  .content {
+    width: 100%;
+  }
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+  .table-wrap {
+    overflow: visible;
+  }
+  .matrix {
+    min-width: 0;
+    font-size: 8pt;
+  }
+  .svgwide {
+    min-width: 0;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to learning content</a>
+<header class="header">
+  <div class="site">
+    <p class="eyebrow">Knowledge Index</p>
+    <h1>Nervous System</h1>
+    <p class="subtitle">Trace sensory, motor, and autonomic pathways and see how they coordinate movement and internal regulation.</p>
+    <div class="metadata">
+      <span><strong>Topic</strong> Nervous System</span>
+      <span><strong>Knowledge level</strong> Beginner to advanced</span>
+      <span><strong>Purpose</strong> General understanding</span>
+      <span><strong>Depth</strong> Comprehensive introduction</span>
+      <span><strong>Prepared</strong> <time datetime="2026-11-27">November 27, 2026</time></span>
+    </div>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="site">
+    <a href="#contents">Table of contents</a>
+    <div>
+      <button class="btn" type="button" id="expand" hidden>Expand sections</button>
+      <button class="btn" type="button" id="collapse" hidden>Collapse all</button>
+      <button class="btn" type="button" id="print" hidden>Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="site layout" tabindex="-1">
+<nav class="toc" id="contents" aria-label="Table of contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="#executive-summary">Executive Summary</a></li>
+<li><a href="#core-idea">The Core Idea</a></li>
+<li><a href="#progressive-levels">Progressive Levels of Understanding</a></li>
+<li><a href="#visual-learning-aids">Visual Learning Aid</a></li>
+<li><a href="#worked-examples">Worked Examples</a></li>
+<li><a href="#related-concepts">Related Concepts and Connections</a></li>
+<li><a href="#knowledge-check">Knowledge Check</a></li>
+<li><a href="#final-summary">Final Summary</a></li>
+</ol>
+</nav>
+<div class="content">
+<section class="section" id="executive-summary">
+<h2><span class="num">1</span>Executive Summary</h2>
+<details class="card">
+<summary>Read the overview</summary>
+<div class="card-body">
+<div class="callout"><p>The nervous system gathers information, integrates it, and coordinates responses. The brain and spinal cord form its central division, while nerves and ganglia outside them form much of its peripheral division. Sensory, motor, and autonomic pathways explain how a stimulus can produce movement or alter internal conditions.</p></div>
+</div>
+</details>
+</section>
+
+<section class="section" id="core-idea">
+<h2><span class="num">2</span>The Core Idea</h2>
+<details class="card">
+<summary>Start with an example</summary>
+<div class="card-body">
+<p>Touching something hot activates sensory receptors. Signals enter the spinal cord, where circuits can drive withdrawal, and ascend toward the brain, where the stimulus can be perceived. Pathways can branch, so one event can produce a rapid movement and a later report of what happened.</p>
+</div>
+</details>
+</section>
+
+<section class="section" id="progressive-levels">
+<h2><span class="num">3</span>Progressive Levels of Understanding</h2>
+<details class="card">
+<summary>Explore the five levels</summary>
+<div class="card-body">
+<details class="card">
+<summary>Level 1 · Beginner</summary>
+<div class="card-body">
+<p>The central nervous system includes the brain and spinal cord. The peripheral nervous system connects central circuits to sensory receptors, muscles, and organs. [1]</p>
+</div>
+</details>
+<details class="card">
+<summary>Level 2 · Foundational</summary>
+<div class="card-body">
+<p>Afferent signals travel toward the central nervous system. Efferent signals travel away from it to targets. Somatic motor output drives skeletal muscle, while autonomic output regulates smooth muscle, cardiac muscle, and glands. [1, 2]</p>
+</div>
+</details>
+<details class="card">
+<summary>Level 3 · Intermediate</summary>
+<div class="card-body">
+<p>A spinal reflex can connect sensory input to local motor circuits. A visceral reflex adjusts internal conditions through autonomic pathways. Homeostasis refers to regulation that keeps conditions within workable ranges. [3]</p>
+</div>
+</details>
+<details class="card">
+<summary>Level 4 · Advanced</summary>
+<div class="card-body">
+<p>Sympathetic and parasympathetic effects depend on the target and receptors. Many targets receive both inputs, while most blood vessels mainly receive sympathetic control. The enteric nervous system coordinates local activity in the gut and interacts with central and autonomic pathways. [2]</p>
+</div>
+</details>
+<details class="card">
+<summary>Level 5 · Expert perspective</summary>
+<div class="card-body">
+<p>Separate input, integration, and output when interpreting a response. A change in one observable measure may reflect several pathways, hormones, or local organ processes. Task, context, and additional measures help distinguish candidate mechanisms.</p>
+</div>
+</details>
+</div>
+</details>
+</section>
+
+<section class="section" id="visual-learning-aids">
+<h2><span class="num">4</span>Visual Learning Aid</h2>
+<details class="card">
+<summary>Compare the parts side by side</summary>
+<div class="card-body">
+<figure class="figure">
+<h3>Nervous System at a glance</h3>
+<div class="table-wrap"><table class="matrix">
+<caption>Conceptual guide</caption>
+<thead><tr><th scope="col">Element</th><th scope="col">What to notice</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sensory input</th><td>Receptors transduce a stimulus into neural activity.</td></tr>
+<tr><th scope="row">Integration</th><td>Spinal and brain circuits combine input with current state.</td></tr>
+<tr><th scope="row">Somatic output</th><td>Skeletal muscle produces movement.</td></tr>
+<tr><th scope="row">Autonomic output</th><td>Smooth muscle, cardiac muscle, and glands change activity.</td></tr>
+</tbody></table></div>
+<figcaption>Use this simplified guide to distinguish the questions asked at each step or level. The rows can overlap in real situations.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+
+<section class="section" id="worked-examples">
+<h2><span class="num">5</span>Worked Examples</h2>
+<details class="card">
+<summary>Walk through two scenarios</summary>
+<div class="card-body">
+<details class="card">
+<summary>Withdrawal from heat</summary>
+<div class="card-body">
+<div class="theory-meta"><span class="tag">Illustrative example</span></div>
+<dl class="theory-grid"><dt>Situation</dt><dd>Imagine touching a hot pan briefly.</dd><dt>Apply the idea</dt><dd>Follow the sensory signal into the spinal cord and through local circuits to motor neurons. Track the ascending branch separately.</dd><dt>Result and limits</dt><dd>Local integration supports fast withdrawal while ascending signals contribute to awareness. The simplified path omits modulation by the brain.</dd></dl>
+</div>
+</details>
+<details class="card">
+<summary>Standing from a chair</summary>
+<div class="card-body">
+<div class="theory-meta"><span class="tag">Illustrative example</span></div>
+<dl class="theory-grid"><dt>Situation</dt><dd>Consider an ordinary change in posture.</dd><dt>Apply the idea</dt><dd>Standing redistributes blood through gravity. Pressure-sensitive receptors detect the transient change, and brainstem circuits adjust autonomic output to the heart and vessels.</dd><dt>Result and limits</dt><dd>The baroreflex helps stabilize blood pressure. Hydration, medications, and other physiological factors can affect the response. [3]</dd></dl>
+</div>
+</details>
+</div>
+</details>
+</section>
+
+<section class="section" id="related-concepts">
+<h2><span class="num">6</span>Related Concepts and Connections</h2>
+<details class="card">
+<summary>Explore connected topics</summary>
+<div class="card-body">
+<ul>
+<li><a href="neuroscience.html">Neuroscience</a> · Prerequisite. Cellular signaling explains how activity travels through anatomical pathways.</li>
+<li><a href="psychology.html">Psychology</a> · Application. Physiological arousal is one component of behavior and emotion.</li>
+</ul>
+</div>
+</details>
+</section>
+
+<section class="section" id="knowledge-check">
+<h2><span class="num">7</span>Knowledge Check</h2>
+<details class="card">
+<summary>Try the questions</summary>
+<div class="card-body">
+<ol>
+<li>What structures make up the central nervous system?</li>
+<li>Which direction is afferent?</li>
+<li>What type of muscle receives somatic motor output?</li>
+<li>Why could heart rate alone be ambiguous?</li>
+</ol>
+<details class="card">
+<summary>Answer Key</summary>
+<div class="card-body">
+<ol>
+<li>The brain and spinal cord.</li>
+<li>Toward the central nervous system.</li>
+<li>Skeletal muscle.</li>
+<li>Several autonomic and other physiological processes influence it. Additional measures and context are needed.</li>
+</ol>
+</div>
+</details>
+</div>
+</details>
+</section>
+
+<section class="section" id="final-summary">
+<h2><span class="num">8</span>Final Summary</h2>
+<details class="card">
+<summary>Review the takeaway and sources</summary>
+<div class="card-body">
+<div class="callout"><p>Trace the route from receptor through integration to the target organ or muscle.</p></div>
+<h3>Next learning step</h3>
+<p>Draw a spinal withdrawal reflex and an autonomic reflex side by side, labeling input, integration, and output.</p>
+<h3>Sources and verification notes</h3>
+<ol>
+<li><a href="https://openstax.org/books/psychology-2e/pages/3-3-parts-of-the-nervous-system">OpenStax, Psychology 2e, §3.3</a>. Central and peripheral divisions.</li>
+<li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system">OpenStax, Anatomy and Physiology 2e, §15.1</a>. Autonomic anatomy and organ effects.</li>
+<li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis">OpenStax, Anatomy and Physiology 2e, §15.2</a>. Reflex pathways and homeostatic regulation.</li>
+</ol>
+</div>
+</details>
+</section>
+</div>
+</main>
+
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('.content details')];
+  const answerKeys = new Set(document.querySelectorAll('#knowledge-check .card-body details'));
+  let savedStates;
+
+  document.querySelectorAll('.toolbar button').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (button.id === 'print') {
+        window.print();
+      } else {
+        const expand = button.id === 'expand';
+        cards.forEach((card) => {
+          if (!expand || !answerKeys.has(card)) card.open = expand;
+        });
+      }
+    });
+  });
+
+  window.addEventListener('beforeprint', () => {
+    savedStates ??= cards.map((card) => card.open);
+    cards.forEach((card) => { card.open = true; });
+  });
+
+  window.addEventListener('afterprint', () => {
+    if (!savedStates) return;
+    cards.forEach((card, index) => { card.open = savedStates[index]; });
+    savedStates = undefined;
+  });
+})();
+</script>
+</body>
+</html>
