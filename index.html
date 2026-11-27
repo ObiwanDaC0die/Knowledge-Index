@@ -129,6 +129,10 @@
       .letter { min-width: 1.82rem; }
       .entry { gap: .4rem; }
     }
+    .guide-group { margin: .1rem 0 .4rem; }
+    .guide-group > summary { width: fit-content; cursor: pointer; color: var(--accent); padding: .35rem 0; }
+    .guide-children { margin-left: .75rem; padding-left: .65rem; border-left: 1px solid var(--line); }
+    .guide-children .entry { padding-block: .3rem; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
@@ -199,6 +203,7 @@
         azNav: document.getElementById('az-nav'), status: document.getElementById('library-status'),
         summary: document.getElementById('active-summary'), directory: document.getElementById('directory'), updated: document.getElementById('updated-at')
       };
+      const expandedGroups = new Set();
       const state = {
         documents: [], favorites: loadFavorites(), search: '', selectedTags: new Set(), favoritesOnly: false,
         matchMode: 'or', generatedAt: '', fingerprint: '', loaded: false
@@ -247,8 +252,15 @@
           const theorists = normalizeTerms(entry.theorists);
           const related_concepts = normalizeTerms(entry.related_concepts);
           const keywords = [primary_topic, ...theorists, ...related_concepts].filter(Boolean);
-          return { id, title, path, tags, keywords, primary_topic, theorists, related_concepts, description: normalizeText(entry.description) };
+          return { id, title, path, tags, keywords, primary_topic, theorists, related_concepts, parent: entry.parent ?? null, order: entry.order ?? 0, description: normalizeText(entry.description) };
         });
+        const byPath = new Map(documents.map(doc => [doc.path, doc]));
+        for (const doc of documents) {
+          if (doc.parent === null) continue;
+          if (typeof doc.parent !== 'string' || doc.parent === doc.path || !byPath.has(doc.parent) || byPath.get(doc.parent).parent !== null || !Number.isSafeInteger(doc.order) || doc.order < 1) {
+            throw new Error('Invalid guide parent or order for ' + doc.title + '.');
+          }
+        }
         documents.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }) || a.path.localeCompare(b.path));
         return { documents, generatedAt: normalizeText(source.generatedAt || source.generated_at), fingerprint: JSON.stringify(documents) };
       }
@@ -359,7 +371,43 @@
         main.append(link);
         article.append(main, favoriteButton(doc)); return article;
       }
-      function renderDirectory(visible) {
+      function groupDocuments(matches) {
+        const matchingPaths = new Set(matches.map(doc => doc.path));
+        const children = new Map();
+        for (const doc of matches) {
+          if (doc.parent === null) continue;
+          if (!children.has(doc.parent)) children.set(doc.parent, []);
+          children.get(doc.parent).push(doc);
+        }
+        return state.documents.filter(doc => doc.parent === null &&
+          (matchingPaths.has(doc.path) || children.has(doc.path))).map(doc => ({
+            doc, children: (children.get(doc.path) ?? []).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+          }));
+      }
+      function createGroup(group, filtering) {
+        const wrapper = document.createElement('div');
+        wrapper.append(createEntry(group.doc));
+        if (!group.children.length) return wrapper;
+        const details = document.createElement('details');
+        details.className = 'guide-group';
+        details.open = filtering || expandedGroups.has(group.doc.path);
+        details.addEventListener('toggle', () => {
+          if (filtering) return;
+          if (details.open) expandedGroups.add(group.doc.path);
+          else expandedGroups.delete(group.doc.path);
+        });
+        const summary = document.createElement('summary');
+        const count = group.children.length;
+        summary.textContent = count + (count === 1 ? ' guide' : ' guides');
+        summary.setAttribute('aria-label', group.doc.title + ' practical guides (' + count + ')');
+        const list = document.createElement('div');
+        list.className = 'guide-children';
+        for (const child of group.children) list.append(createEntry(child));
+        details.append(summary, list);
+        wrapper.append(details);
+        return wrapper;
+      }
+      function renderDirectory(visible, filtering) {
         ui.directory.replaceChildren(); ui.directory.setAttribute('aria-busy', 'false');
         if (!state.loaded) { const loading = document.createElement('p'); loading.className = 'loading-state'; loading.textContent = 'Loading library…'; ui.directory.append(loading); return; }
         if (!visible.length) {
@@ -370,12 +418,12 @@
           empty.append(heading, text, reset); ui.directory.append(empty); return;
         }
         const groups = new Map();
-        visible.forEach(doc => { const key = sectionKey(doc.title); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(doc); });
+        visible.forEach(group => { const key = sectionKey(group.doc.title); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(group); });
         [...LETTERS, '#'].forEach(key => {
           const docs = groups.get(key); if (!docs) return;
           const section = document.createElement('section'); section.className = 'section'; section.id = `section-${key === '#' ? 'other' : key}`; section.setAttribute('aria-labelledby', `heading-${key === '#' ? 'other' : key}`);
           const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.id = `heading-${key === '#' ? 'other' : key}`; heading.textContent = key === '#' ? 'Numbers & Symbols' : key;
-          section.append(heading); docs.forEach(doc => section.append(createEntry(doc))); ui.directory.append(section);
+          section.append(heading); docs.forEach(group => section.append(createGroup(group, filtering))); ui.directory.append(section);
         });
       }
       function updateSummary(visible) {
@@ -390,15 +438,18 @@
         ui.summary.textContent = descriptors.length ? `Showing ${visible.length} result${visible.length === 1 ? '' : 's'} — ${descriptors.join('; ')}.` : '';
       }
       function render() {
-        const visible = visibleDocuments();
-        const total = state.documents.length;
-        ui.count.innerHTML = `<strong>${state.loaded ? visible.length : '—'}</strong> ${state.loaded ? (visible.length === total ? `topic${total === 1 ? '' : 's'}` : `of ${total} topic${total === 1 ? '' : 's'}`) : ''}`;
+        const matches = visibleDocuments();
+        const visible = groupDocuments(matches);
+        const filtering = Boolean(state.search || state.favoritesOnly || state.selectedTags.size || facets.some(([select]) => select.value));
+        const amount = filtering ? matches.length : visible.length;
+        const unit = filtering ? 'result' : 'topic';
+        ui.count.textContent = state.loaded ? amount + ' ' + unit + (amount === 1 ? '' : 's') : 'Loading library…';
         ui.clearSearch.classList.toggle('visible', Boolean(state.search));
         ui.allTopics.setAttribute('aria-pressed', String(!state.favoritesOnly));
         ui.favoritesView.setAttribute('aria-pressed', String(state.favoritesOnly));
         ui.orMode.setAttribute('aria-pressed', String(state.matchMode === 'or'));
         ui.andMode.setAttribute('aria-pressed', String(state.matchMode === 'and'));
-        renderTags(); renderAZ(visible); updateSummary(visible); renderDirectory(visible);
+        renderTags(); renderAZ(visible.map(group => group.doc)); updateSummary(matches); renderDirectory(visible, filtering);
         ui.updated.textContent = state.generatedAt ? `Index generated: ${formatDate(state.generatedAt)}` : '';
       }
       function formatDate(value) { const date = new Date(value); return Number.isNaN(date.valueOf()) ? value : date.toLocaleString(); }

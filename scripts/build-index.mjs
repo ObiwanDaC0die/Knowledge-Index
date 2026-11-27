@@ -48,13 +48,35 @@ async function readEntry(file) {
       }
       lists[field] = values;
     }
-    return { title, description, primary_topic, ...lists, path: 'documents/' + location };
+    const { parent, order } = rest;
+    const entry = { title, description, primary_topic, ...lists, path: 'documents/' + location };
+    if (parent !== undefined || order !== undefined) {
+      if (typeof parent !== 'string' || !Number.isSafeInteger(order) || order < 1) {
+        throw new Error('A guide requires a parent path and a positive integer order.');
+      }
+      entry.parent = parent;
+      entry.order = order;
+    }
+    return entry;
   } catch (error) {
     throw new Error(location + ' has invalid metadata. ' + error.message);
   }
 }
 
 const entries = await Promise.all((await collect(documents)).sort().map(readEntry));
+const byPath = new Map(entries.map(entry => [entry.path, entry]));
+const orders = new Map();
+for (const entry of entries) {
+  if (!entry.parent) continue;
+  const parent = byPath.get(entry.parent);
+  if (!parent || parent === entry || parent.parent || parent.primary_topic !== entry.primary_topic) {
+    throw new Error(entry.path + ' must reference a top-level parent in the same topic.');
+  }
+  if (!orders.has(entry.parent)) orders.set(entry.parent, new Set());
+  const used = orders.get(entry.parent);
+  if (used.has(entry.order)) throw new Error(entry.path + ' repeats a guide order under ' + entry.parent + '.');
+  used.add(entry.order);
+}
 entries.sort((left, right) => collator.compare(left.title, right.title) || collator.compare(left.path, right.path));
 const data = JSON.stringify(entries, null, 2);
 await writeFile(join(root, 'index-data.js'), 'window.knowledgeIndex = ' + data + ';\n');

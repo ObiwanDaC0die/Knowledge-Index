@@ -18,6 +18,40 @@
       "path": "documents/addiction.html"
     },
     {
+      "title": "Building a Recovery Support Network",
+      "description": "Ask for specific help and build a network that can support you through different situations.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "peer support",
+        "social support",
+        "recovery"
+      ],
+      "path": "documents/addiction/building_a_recovery_support_network.html",
+      "parent": "documents/addiction.html",
+      "order": 6
+    },
+    {
+      "title": "Building Routines That Support Recovery",
+      "description": "Use realistic routines to plan for stress, boredom, sleep, and unstructured time.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "routines",
+        "stress",
+        "recovery"
+      ],
+      "path": "documents/addiction/building_routines_that_support_recovery.html",
+      "parent": "documents/addiction.html",
+      "order": 8
+    },
+    {
       "title": "Consciousness",
       "description": "Distinguish subjective experience from its observable indicators and compare leading explanatory theories.",
       "primary_topic": "Consciousness",
@@ -39,6 +73,57 @@
       "path": "documents/consciousness.html"
     },
     {
+      "title": "Finding Treatment and Preparing for the First Appointment",
+      "description": "Compare levels of care and prepare the information and questions that help a first appointment go well.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "treatment",
+        "clinical assessment",
+        "access to care"
+      ],
+      "path": "documents/addiction/finding_treatment_and_preparing_for_the_first_appointment.html",
+      "parent": "documents/addiction.html",
+      "order": 4
+    },
+    {
+      "title": "Handling a Lapse and Updating Your Plan",
+      "description": "Respond to a return to use, reconnect with support, and revise one part of your plan.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "lapse response",
+        "recovery planning",
+        "overdose prevention"
+      ],
+      "path": "documents/addiction/handling_a_lapse_and_updating_your_plan.html",
+      "parent": "documents/addiction.html",
+      "order": 7
+    },
+    {
+      "title": "Identifying Triggers and Changing Your Environment",
+      "description": "Recognize recurring cues and make safer alternatives easier to choose.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "triggers",
+        "environment",
+        "habits"
+      ],
+      "path": "documents/addiction/identifying_triggers_and_changing_your_environment.html",
+      "parent": "documents/addiction.html",
+      "order": 3
+    },
+    {
       "title": "Learning Science",
       "description": "Explore how practice, feedback, and context shape retention and transfer.",
       "primary_topic": "Learning Science",
@@ -54,6 +139,23 @@
         "transfer"
       ],
       "path": "documents/learning_science.html"
+    },
+    {
+      "title": "Managing Cravings and Urges",
+      "description": "Prepare a short plan for riding out an urge, changing the setting, and getting support.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "cravings",
+        "coping skills",
+        "urge management"
+      ],
+      "path": "documents/addiction/managing_cravings_and_urges.html",
+      "parent": "documents/addiction.html",
+      "order": 2
     },
     {
       "title": "Memory",
@@ -183,6 +285,23 @@
       "path": "documents/psychology.html"
     },
     {
+      "title": "Recognizing Patterns and Getting Started",
+      "description": "Map what precedes substance use, what follows it, and what you can change first.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "self-monitoring",
+        "change planning",
+        "substance use"
+      ],
+      "path": "documents/addiction/patterns_and_getting_started.html",
+      "parent": "documents/addiction.html",
+      "order": 1
+    },
+    {
       "title": "Research Methods",
       "description": "Match a study design to its question and assess what the resulting evidence can establish.",
       "primary_topic": "Research Methods",
@@ -235,6 +354,41 @@
         "p-values"
       ],
       "path": "documents/statistics.html"
+    },
+    {
+      "title": "Supporting Someone With an Addiction",
+      "description": "Start a respectful conversation, offer practical help, and set boundaries you can keep.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "family support",
+        "communication",
+        "boundaries"
+      ],
+      "path": "documents/addiction/supporting_someone_with_an_addiction.html",
+      "parent": "documents/addiction.html",
+      "order": 9
+    },
+    {
+      "title": "Withdrawal Safety and Harm Reduction",
+      "description": "Recognize when to seek medical help and know what to do in a suspected opioid overdose.",
+      "primary_topic": "Addiction",
+      "theorists": [],
+      "related_concepts": [
+        "Addiction"
+      ],
+      "tags": [
+        "withdrawal safety",
+        "harm reduction",
+        "naloxone",
+        "overdose"
+      ],
+      "path": "documents/addiction/withdrawal_safety_and_harm_reduction.html",
+      "parent": "documents/addiction.html",
+      "order": 5
     }
   ]
 }
