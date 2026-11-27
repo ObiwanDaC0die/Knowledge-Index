@@ -1,0 +1,61 @@
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve, join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const documents = resolve(process.argv[2] ?? join(root, 'documents'));
+const topics = new Set([
+  'Metacognition', 'Learning Science', 'Neuroscience', 'Nervous System',
+  'Psychology', 'Memory', 'Sociology', 'Research Methods', 'Statistics',
+  'Philosophy', 'Consciousness', 'Motivation', 'Addiction',
+]);
+const listFields = ['theorists', 'related_concepts', 'tags'];
+const metadataPattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+const collator = new Intl.Collator('en', { sensitivity: 'base' });
+
+async function collect(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const paths = [];
+  for (const entry of entries) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) paths.push(...await collect(path));
+    else if (entry.isFile() && /\.html$/i.test(entry.name)) paths.push(path);
+  }
+  return paths;
+}
+
+const nonempty = (value) => typeof value === 'string' && value.length > 0 && value === value.trim();
+
+async function readEntry(file) {
+  const location = relative(documents, file).split(sep).map(encodeURIComponent).join('/');
+  const html = await readFile(file, 'utf8');
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] ?? '';
+  const blocks = [...head.matchAll(metadataPattern)].filter(([, attrs]) =>
+    /\sid\s*=\s*(["'])knowledge-index-metadata\1/i.test(attrs) &&
+    /\stype\s*=\s*(["'])application\/json\1/i.test(attrs));
+  if (blocks.length !== 1) throw new Error(location + ' must have one Knowledge Index metadata block in the head.');
+
+  try {
+    const { title, description, primary_topic, ...rest } = JSON.parse(blocks[0][2]);
+    if (!nonempty(title) || !nonempty(description) || (primary_topic !== null && !topics.has(primary_topic))) {
+      throw new Error('Invalid title, description, or primary topic.');
+    }
+    const lists = {};
+    for (const field of listFields) {
+      const values = rest[field];
+      if (!Array.isArray(values) || !values.every(nonempty) || new Set(values).size !== values.length) {
+        throw new Error('Invalid ' + field + ' list.');
+      }
+      lists[field] = values;
+    }
+    return { title, description, primary_topic, ...lists, path: 'documents/' + location };
+  } catch (error) {
+    throw new Error(location + ' has invalid metadata. ' + error.message);
+  }
+}
+
+const entries = await Promise.all((await collect(documents)).sort().map(readEntry));
+entries.sort((left, right) => collator.compare(left.title, right.title) || collator.compare(left.path, right.path));
+const data = JSON.stringify(entries, null, 2);
+await writeFile(join(root, 'index-data.js'), 'window.knowledgeIndex = ' + data + ';\n');
+console.log('Indexed ' + entries.length + ' guides.');

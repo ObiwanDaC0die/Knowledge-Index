@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse standalone learning guides by topic, theorist, or concept.">
+  <title>Knowledge Index</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="index-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#guides">Skip to guides</a>
+  <header class="masthead">
+    <div class="wrap">
+      <h1>Knowledge Index</h1>
+      <p>Learning guides by topic, theorist, and concept.</p>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <form id="filters" role="search">
+      <label for="query">Search guides</label>
+      <input type="search" id="query" placeholder="Try memory, Weber, or causal inference" autocomplete="off">
+      <div class="filters">
+        <div><label for="topic">Topic</label><select id="topic"><option value="">All topics</option></select></div>
+        <div><label for="theorist">Theorist</label><select id="theorist"><option value="">All theorists</option></select></div>
+        <div><label for="concept">Related concept</label><select id="concept"><option value="">All concepts</option></select></div>
+      </div>
+      <div class="actions">
+        <label class="check"><input type="checkbox" id="favorites"> Favorites only</label>
+        <button type="reset" class="text-button">Reset filters</button>
+      </div>
+    </form>
+    <nav id="alphabet" aria-label="Filter by first letter" hidden></nav>
+    <div class="results-header" id="guides" tabindex="-1">
+      <h2>Guides</h2>
+      <span role="status" id="count"></span>
+    </div>
+    <p id="message" hidden></p>
+    <ul id="results"></ul>
+    <noscript><p>Open the <a href="https://github.com/ObiwanDaC0die/Knowledge-Index/tree/main/documents">documents folder</a> to browse guides with JavaScript disabled.</p></noscript>
+  </main>
+</body>
+</html>
